@@ -12,6 +12,9 @@ npm-debug.log*
 # machine-specific paths and their own Python environment (.venv) in here
 /.claude/
 
+# SEO audit reports (made by the claude-seo skills)
+/*-audit/
+
 # Secrets, in case any are added later
 .env
 .env.*

@@ -12,3 +12,6 @@
 /node_modules
 /package.json
 /package-lock.json
+
+# SEO audit reports (made by the claude-seo skills)
+/*-audit

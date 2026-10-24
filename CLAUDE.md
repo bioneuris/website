@@ -4,13 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-The marketing site for Bioneuris (bagasse-based compostable tableware, Ahmedabad, Gujarat). Four static HTML pages with no build step and no framework:
+The marketing site for Bioneuris (bagasse-based compostable tableware, Ahmedabad, Gujarat). Bioneuris is a supplier, not a manufacturer: it has no factory. Never describe it as a manufacturer or say "we make/mould" or "made in Ahmedabad", and don't mention that it is a distributor either. Use "supplier" / "supplied from Ahmedabad". Four static HTML pages with no build step and no framework:
 
 | Page | What it is |
 |---|---|
 | [index.html](index.html) | Home: a scroll-driven "fly through the journey", built on [scrub-engine.js](scrub-engine.js) |
 | [about.html](about.html) | Mission, vision, process and features |
-| [products.html](products.html) | Product catalogue with a category filter, built from the `CATEGORIES` array in the page script |
+| [products.html](products.html) | Product catalogue in plain HTML, with a category filter script |
 | [contact.html](contact.html) | Contact details and the enquiry form |
 | [404.html](404.html) | Shown by Vercel for any address that doesn't exist |
 
@@ -70,9 +70,13 @@ Plain CSS: shared rules in `assets/site.css`, page rules in each page's `<style>
 
 index.html calls `mountScrollWorld()` from [scrub-engine.js](scrub-engine.js), an unmodified copy of `.claude/skills/scroll-world/references/scrub-engine.js`. It passes one entry per scene: copy, tags, a `still` (poster image) and an optional `clip` (a scroll-scrubbed video). No clips exist yet: no section sets `clip` and every entry in `connectors` is `null`, so the page fades between the still images. The clips are rendered with the scroll-world skill, which needs the Higgsfield and Monid CLIs, ffmpeg, and paid credits.
 
+The engine builds everything with JavaScript, so below `#world` sits `<main class="bn-home">`: the page's H1, a summary, links to each product category, the six steps and a footer, in plain HTML. It is what search engines, AI crawlers and visitors without JavaScript read, and it slides up over the last scene at the end of the journey (z-index 45: above the scene layers, below the top bar). Keep its text in step with the scene copy and the product range.
+
 ## Products and contact
 
-- Product data lives only in the `CATEGORIES` array in products.html (name, photo, specs). about.html hard-codes the total ("37 Products in the range"), so update it when products are added or removed.
+- Products are written out in plain HTML in products.html (one `<section class="cat">` per category, one `<li class="card">` per product), so crawlers can read them. The page script only runs the filter. A new category also needs a filter chip (`data-id` = the section's `id`). Update the counts in the chips, the section heads, about.html ("37 Products in the range") and the home page summary when products are added or removed.
+- Every card has a Material row: sugarcane bagasse for plates, bowls, clamshells and containers; paper for straws and cutlery; paper with a foil coating for the foil-coated straws. Don't describe straws or cutlery as bagasse or sugarcane fibre.
+- The straws category was "Sipper Lids & Straws" (`#sippers`); it is now "Paper Straws" (`#straws`), and the filter script still accepts `#sippers`.
 - "Enquire" links go to `/contact?product=<name>`, which pre-fills the subject.
 - The contact form posts to FormSubmit (`formsubmit.co/ajax/bioneuris@gmail.com`). The first submission triggers a one-time activation email to that inbox. Country flags load from flagcdn.com.
 
@@ -80,7 +84,7 @@ index.html calls `mountScrollWorld()` from [scrub-engine.js](scrub-engine.js), a
 
 - `assets/` holds only files the site serves, all optimized:
   - product photos: `assets/products/<category>/<name>.webp`, max 720px, WebP quality about 88. The 7" and 9" round plate photos are cropped to 4:3 around the plate, because their originals are very wide.
-  - scene stills (`assets/home/`) and `about-product-photo.webp`: native resolution, quality about 82
+  - scene stills (`assets/home/`) and `about-product-photo.webp`: native resolution, quality about 82. About now shows `assets/home/range.webp`; `about-product-photo.webp` is unused because it shows Gemini's ✦ mark. Replace it with a real product photo when there is one.
   - logo: `bioneuris-logo.webp` (128px) for headers, `favicon.png` (96px) for the browser tab, and `bioneuris-logo-512.png` for Google's business details
   - `share.jpg`: the link-preview image (see above)
 - Four product photos (500 ml and 750 ml containers, plain white and printed straws) show a faint ✦ in the bottom-right corner: Gemini's mark for AI-generated images. It's invisible on the white-background photos.
