@@ -33,7 +33,9 @@ npx vercel --prod    # production
 
 [.vercelignore](.vercelignore) keeps everything that isn't the live site out of deploys: `originals/`, `.claude/`, this file, `node_modules/` and the npm files. Add any new non-site files to it.
 
-The code is on GitHub at https://github.com/bioneuris/website (branch `main`). [.gitignore](.gitignore) keeps `originals/`, `node_modules/` and `.vercel/` out of git, so the full-size source images exist only on the local machine.
+The code is on GitHub at https://github.com/bioneuris/website (branch `main`). [.gitignore](.gitignore) keeps `originals/`, `.claude/`, `node_modules/` and `.vercel/` out of git, so the full-size source images and the Claude Code skills exist only on the local machine.
+
+`.claude/skills/` holds scroll-world, web-design-guidelines and the claude-seo skills (`seo`, `seo-audit`, `seo-schema`, …, from https://github.com/AgriciDaniel/claude-seo v2.5.0), with the SEO agents in `.claude/agents/`. The SEO skills call their Python tools through `.claude/skills/seo/scripts/claude-seo` by absolute path, so moving this folder means re-copying them. Run `/seo setup` once to create their Python environment in `.claude/skills/seo/.venv`.
 
 ## Links and addresses
 

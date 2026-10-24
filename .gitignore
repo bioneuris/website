@@ -8,8 +8,9 @@ npm-debug.log*
 # Full-size source images, video and zip (about 85 MB). The site uses the optimized copies in assets/
 /originals/
 
-# Personal Claude Code settings
-/.claude/settings.local.json
+# Claude Code skills, agents and settings. Local only: the SEO skills hold
+# machine-specific paths and their own Python environment (.venv) in here
+/.claude/
 
 # Secrets, in case any are added later
 .env
