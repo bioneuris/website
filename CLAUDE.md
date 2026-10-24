@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-The marketing site for Bioneuris (bagasse-based compostable tableware, Ahmedabad, Gujarat). Bioneuris is a supplier, not a manufacturer: it has no factory. Never describe it as a manufacturer or say "we make/mould" or "made in Ahmedabad", and don't mention that it is a distributor either. Use "supplier" / "supplied from Ahmedabad". Four static HTML pages with no build step and no framework:
+The marketing site for Bioneuris (bagasse-based compostable tableware, Ahmedabad, Gujarat). Bioneuris is a supplier, not a manufacturer: it has no factory. Never describe it as a manufacturer or say "we make/mould" or "made in Ahmedabad", and don't mention that it is a distributor either. Use "supplier" / "supplied from Ahmedabad". It delivers across India and exports, so titles and H1s say India (and "exporter"), with Ahmedabad, Gujarat in the descriptions and page text. Four static HTML pages with no build step and no framework:
 
 | Page | What it is |
 |---|---|
