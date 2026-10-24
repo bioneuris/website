@@ -1,0 +1,14 @@
+# Files that are not part of the live site. Vercel skips these when deploying.
+
+# Full-size source images and the product photo zip (the site uses the small copies in assets/)
+/originals
+
+# Claude Code project files
+/.claude
+/CLAUDE.md
+
+# Local tools. The site has no build step, so keeping these out also stops
+# Vercel from running npm install on every deploy.
+/node_modules
+/package.json
+/package-lock.json

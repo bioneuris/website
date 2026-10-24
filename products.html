@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Bioneuris – Our Products</title>
+  <meta name="description" content="The full Bioneuris range of compostable bagasse tableware: round and compartment plates, bowls, clamshells, lidded containers, straws and cutlery, with exact sizes." />
+  <link rel="canonical" href="https://bioneuris.vercel.app/products" />
+  <!-- link previews (WhatsApp, LinkedIn, Facebook, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bioneuris" />
+  <meta property="og:title" content="Bioneuris – Our Products" />
+  <meta property="og:description" content="The full Bioneuris range of compostable bagasse tableware: round and compartment plates, bowls, clamshells, lidded containers, straws and cutlery, with exact sizes." />
+  <meta property="og:url" content="https://bioneuris.vercel.app/products" />
+  <meta property="og:image" content="https://bioneuris.vercel.app/assets/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Bioneuris bagasse plates, bowls, clamshell, containers, cup and cutlery" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#fdfcf8" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="assets/site.css" rel="stylesheet" />
+  <script src="assets/vendor/motion.js" defer></script>
+  <script src="assets/motion-effects.js" defer></script>
+  <!-- shared colours, base, header and footer: assets/site.css -->
+  <style>
+    :root {
+      --beige: #efe6d0;
+      --radius: 20px;
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 140px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /* hero */
+    .hero { padding: 56px 0 24px; }
+    .hero .wrap { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 40px; }
+    .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--green-tint); color: var(--green-dark); font-size: 12.5px; font-weight: 700; letter-spacing: .06em; }
+    .hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); line-height: 1.08; margin: 18px 0 16px; }
+    .hero p { font-size: 17px; color: var(--ink-soft); max-width: 46ch; margin: 0 0 24px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+    .tags li { font-size: 13px; font-weight: 600; color: var(--green-dark); padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid #cfe0ca; }
+    .hero-img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; }
+
+    /* category filter */
+    .filters { position: sticky; top: 68px; z-index: 30; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .filters .wrap { display: flex; gap: 8px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; scrollbar-width: none; }
+    .filters .wrap::-webkit-scrollbar { display: none; }
+    .chip { flex: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; touch-action: manipulation; }
+    .chip:hover { border-color: #b9d1b2; color: var(--green-dark); }
+    .chip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+    .chip .n { opacity: .7; font-weight: 500; margin-left: 4px; }
+
+    /* catalogue */
+    main { padding: 32px 0 72px; }
+    .cat { padding: 36px 0 12px; }
+    .cat[hidden] { display: none; }
+    .cat-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .cat-head h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
+    .cat-head p { margin: 6px 0 0; color: var(--ink-soft); max-width: 60ch; }
+    .count { font-size: 14px; color: var(--ink-soft); font-weight: 600; white-space: nowrap; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; padding: 0; margin: 0; list-style: none; }
+    .card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s, border-color .25s; }
+    .card:hover { transform: translateY(-4px); border-color: #cfe0ca; box-shadow: 0 16px 32px -18px rgba(47, 100, 64, .35); }
+    .thumb { aspect-ratio: 4 / 3; background: linear-gradient(160deg, #f8f6ee, var(--beige)); display: flex; align-items: center; justify-content: center; padding: 18px; }
+    .thumb img { width: 100%; height: 100%; object-fit: contain; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+    .card:hover .thumb img { transform: scale(1.05); }
+    .thumb .fallback { font-family: 'Lora', serif; font-weight: 700; font-size: 28px; color: var(--green); }
+    .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .body h3 { font-family: 'Karla', sans-serif; font-size: 16.5px; font-weight: 700; }
+    .specs { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14px; }
+    .specs dt { color: var(--ink-soft); }
+    .specs dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+    .enquire { margin-top: auto; align-self: flex-start; font-size: 14px; font-weight: 700; text-decoration: none; color: var(--green-dark); padding: 8px 14px; border-radius: 999px; background: var(--green-tint); transition: background .2s, color .2s; }
+    .enquire:hover { background: var(--green); color: #fff; }
+
+    /* closing */
+    .closing { background: var(--green-dark); color: #eef4ec; border-radius: 28px; padding: 44px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center; margin-top: 48px; }
+    .closing h2 { color: #fff; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .closing p { margin: 10px 0 0; color: #cfe0ca; }
+    .closing .actions { display: grid; grid-template-columns: repeat(2, max-content); gap: 10px; justify-content: end; }
+    .closing .actions .btn { text-align: center; white-space: nowrap; }
+    .closing .actions .btn-light { grid-column: 1 / -1; }
+    .btn { display: inline-block; text-decoration: none; font-weight: 700; font-size: 15px; padding: 13px 22px; border-radius: 999px; transition: transform .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-light { background: #fff; color: var(--green-dark); }
+    .btn-ghost { color: #fff; border: 1.5px solid rgba(255, 255, 255, .45); }
+
+    @media (max-width: 860px) {
+      .hero .wrap { grid-template-columns: 1fr; gap: 16px; }
+      .hero { padding-top: 32px; }
+      .hero-img { order: -1; max-width: 520px; margin: 0 auto; }
+      .closing { grid-template-columns: 1fr; padding: 32px 24px; }
+      .closing .actions { justify-content: start; }
+    }
+    @media (max-width: 600px) {
+      .closing .actions { grid-template-columns: 1fr; width: 100%; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .thumb { padding: 12px; }
+      .body { padding: 12px 12px 14px; gap: 10px; }
+      .body h3 { font-size: 15px; }
+      .specs { grid-template-columns: 1fr; font-size: 13px; gap: 0; }
+      .specs dd { text-align: left; margin-bottom: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to products</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Bioneuris home"><img src="assets/bioneuris-logo.webp" alt="" width="36" height="36" />Bioneuris</a>
+      <nav class="nav" aria-label="Main">
+        <a class="hide-sm" href="/">Our Journey</a>
+        <a href="/about">About</a>
+        <a href="/products" aria-current="page">Products</a>
+        <a class="cta" href="/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="pill">PRODUCTS</span>
+        <h1>Our range of sustainable tableware.</h1>
+        <p>Made from sugarcane bagasse in Ahmedabad, Gujarat. Every product is plastic-free, PFAS free and compostable, with the exact sizes listed below.</p>
+        <ul class="tags" aria-label="Every product is">
+          <li>Freezable</li><li>Ovenable</li><li>Food Grade</li><li>Eco Friendly</li><li>Water &amp; Oil Proof</li>
+        </ul>
+      </div>
+      <img class="hero-img" src="assets/home/range.webp" alt="Bioneuris bagasse plates, bowls, clamshell, lidded container, cup and cutlery" width="1536" height="1024" fetchpriority="high" />
+    </div>
+  </section>
+
+  <div class="filters">
+    <div class="wrap" id="filters" role="group" aria-label="Filter by category"></div>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <div id="catalogue"></div>
+
+      <section class="closing" aria-labelledby="closing-title" data-reveal>
+        <div>
+          <h2 id="closing-title">Need bulk pricing or a custom size?</h2>
+          <p>Tell us what you serve and how many. We’ll get back to you with sizes, samples and a quote.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-light" href="/contact?product=Bulk%20order">Send an enquiry</a>
+          <a class="btn btn-ghost" href="tel:+919998068755">Call +91 99980 68755</a>
+          <a class="btn btn-ghost" href="tel:+919428863154">Call +91 94288 63154</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© Bioneuris · Ahmedabad, Gujarat, India</span>
+      <span><a href="/">Our journey</a> · <a href="/contact">Contact</a> · <a href="mailto:bioneuris@gmail.com">bioneuris@gmail.com</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // The product catalogue. Photos live in assets/products/<category>/ as WebP (max 720px).
+    // about.html shows the total product count ("37 Products in the range"): update it too.
+    const CATEGORIES = [
+      { id: 'plates', initial: 'RP', title: 'Round Plates',
+        blurb: 'Classic round plates in five sizes, sturdy enough for everyday meals and catering.',
+        items: [
+          { name: '6" Round Plate', img: 'assets/products/round-plates/6-inch.webp', specs: [['Diameter', '150 mm'], ['Depth', '13 mm']] },
+          { name: '7" Round Plate', img: 'assets/products/round-plates/7-inch.webp', specs: [['Diameter', '178 mm'], ['Depth', '17 mm']] },
+          { name: '9" Round Plate', img: 'assets/products/round-plates/9-inch.webp', specs: [['Diameter', '225 mm'], ['Depth', '18 mm']] },
+          { name: '10" Round Plate', img: 'assets/products/round-plates/10-inch.webp', specs: [['Diameter', '250 mm'], ['Depth', '18 mm']] },
+          { name: '12" Round Plate', img: 'assets/products/round-plates/12-inch.webp', specs: [['Diameter', '302 mm'], ['Depth', '24 mm']] },
+        ] },
+      { id: 'compartment', initial: 'CP', title: 'Compartment Plates & Trays',
+        blurb: 'Multi-section plates and meal trays for portioned, mess-free serving.',
+        items: [
+          { name: '9x3 Compartment Plate', img: 'assets/products/compartment/9x3.webp', specs: [['Diameter', '225 mm'], ['Depth', '20 mm']] },
+          { name: '10x3 Compartment Plate', img: 'assets/products/compartment/10x3.webp', specs: [['Diameter', '250 mm'], ['Depth', '19 mm']] },
+          { name: '11x4 Compartment Plate', img: 'assets/products/compartment/11x4.webp', specs: [['Diameter', '275 mm'], ['Depth', '30 mm']] },
+          { name: '12x4 Compartment Plate', img: 'assets/products/compartment/12x4.webp', specs: [['Diameter', '305 mm'], ['Depth', '25 mm']] },
+          { name: 'Square 3 Compartment Plate', img: 'assets/products/compartment/square-3-compartment.webp', specs: [['Size', '215 × 215 mm'], ['Depth', '24 mm']] },
+          { name: '5 Compartment Plate', img: 'assets/products/compartment/5-compartment.webp', specs: [['Length × Width', '282 × 220 mm'], ['Depth', '30 mm']] },
+          { name: '6 Compartment Meal Tray', img: 'assets/products/compartment/6-compartment-tray.webp', specs: [['Length × Width', '304 × 228 mm'], ['Depth', '33 mm']] },
+        ] },
+      { id: 'bowls', initial: 'BW', title: 'Bowls & Small Plates',
+        blurb: 'Round and dona bowls for soups, curries and snacks, plus a compact square plate. Leak-resistant and sturdy.',
+        items: [
+          { name: 'Round Bowl 120 ml', img: 'assets/products/bowls/120ml.webp', specs: [['Volume', '120 ml (4 oz)'], ['Diameter', '100 mm'], ['Depth', '31 mm']] },
+          { name: 'Round Bowl 180 ml', img: 'assets/products/bowls/180ml.webp', specs: [['Volume', '180 ml (6 oz)'], ['Diameter', '115 mm'], ['Depth', '38 mm']] },
+          { name: 'Round Bowl 240 ml', img: 'assets/products/bowls/240ml.webp', specs: [['Volume', '240 ml (8 oz)'], ['Diameter', '140 mm'], ['Depth', '39 mm']] },
+          { name: 'Round Bowl 360 ml', img: 'assets/products/bowls/360ml.webp', specs: [['Volume', '360 ml (12 oz)'], ['Diameter', '150 mm'], ['Depth', '40 mm']] },
+          { name: 'Dona Bowl 4"', img: 'assets/products/bowls/dona-4inch.webp', specs: [['Length × Width', '98 × 98 mm'], ['Depth', '29 mm']] },
+          { name: '7" Square Plate', img: 'assets/products/bowls/7-inch-square-plate.webp', specs: [['Length × Width', '150 × 150 mm'], ['Depth', '22 mm']] },
+        ] },
+      { id: 'clamshells', initial: 'CL', title: 'Clamshells',
+        blurb: 'Hinged takeaway containers, plain or compartmented, for on-the-go meals.',
+        items: [
+          { name: '6" x 6" Clamshell', img: 'assets/products/clamshells/6x6.webp', specs: [['Length × Width', '153.5 × 150 mm'], ['Depth', '38 mm']] },
+          { name: '8" x 8" Clamshell', img: 'assets/products/clamshells/8x8.webp', specs: [['Length × Width', '205 × 205 mm'], ['Depth', '45 mm']] },
+          { name: '9" x 6" Clamshell', img: 'assets/products/clamshells/9x6.webp', specs: [['Length × Width', '240 × 145 mm'], ['Depth', '40 mm']] },
+          { name: '9" x 9" Clamshell', img: 'assets/products/clamshells/9x9.webp', specs: [['Length × Width', '229 × 229 mm'], ['Depth', '45 mm']] },
+          { name: '8" x 3 Compartment Clamshell', img: 'assets/products/clamshells/8x3-compartment.webp', specs: [['Length × Width', '205 × 205 mm'], ['Depth', '43 mm']] },
+          { name: '9" x 3 Compartment Clamshell', img: 'assets/products/clamshells/9x3-compartment.webp', specs: [['Length × Width', '230 × 230 mm'], ['Depth', '40 mm']] },
+        ] },
+      { id: 'containers', initial: 'CB', title: 'Containers & Bowls with Lid',
+        blurb: 'Sealed containers and lidded bowls, ideal for takeout and meal storage.',
+        items: [
+          { name: '500 ml Container with Lid', img: 'assets/products/containers/500ml-container.webp', specs: [['Base', '185 × 142 × 45 mm'], ['Lid', '183 × 142 × 8 mm']] },
+          { name: '750 ml Container with Lid', img: 'assets/products/containers/750ml-container.webp', specs: [['Base', '196 × 153 × 56 mm'], ['Lid', '196 × 153 × 56 mm']] },
+          { name: '500 ml Bowl with Lid', img: 'assets/products/containers/500ml-bowl.webp', specs: [['Bowl', 'Ø 158 × 56 mm'], ['Lid', 'Ø 157 × 7 mm']] },
+          { name: '750 ml Bowl with Lid', img: 'assets/products/containers/750ml-bowl.webp', specs: [['Bowl', 'Ø 175 × 65 mm'], ['Lid', 'Ø 174 × 7 mm']] },
+          { name: '1000 ml Bowl with Lid', img: 'assets/products/containers/1000ml-bowl.webp', specs: [['Bowl', 'Ø 197 × 65 mm'], ['Lid', 'Ø 196 × 7 mm']] },
+        ] },
+      { id: 'sippers', initial: 'SL', title: 'Sipper Lids & Straws',
+        blurb: 'Sipper lids and a range of paper straws in multiple diameters and lengths.',
+        items: [
+          { name: 'Plain White Straws', img: 'assets/products/sippers/plain-white-straws.webp', specs: [['Diameters', '6, 8, 10, 12 mm'], ['Lengths', '195, 210, 230 mm']] },
+          { name: 'Single Wrapped Straws', img: 'assets/products/sippers/single-wrapped-straws.webp', specs: [['Diameters', '6, 8, 10, 12 mm'], ['Lengths', '195, 210, 230 mm']] },
+          { name: 'Foil Coated Straws', img: 'assets/products/sippers/foil-coated-straws.webp', specs: [['Diameters', '6, 8, 10, 12 mm'], ['Lengths', '195, 210, 230 mm']] },
+          { name: 'Printed Straws', img: 'assets/products/sippers/printed-straws.webp', specs: [['Style', 'Assorted printed patterns']] },
+        ] },
+      { id: 'cutlery', initial: 'CY', title: 'Cutlery',
+        blurb: 'Paper spoons, forks, knives and dessert spoons. Sturdy and compostable.',
+        items: [
+          { name: 'Paper Table Spoon', img: 'assets/products/cutlery/table-spoon.webp', specs: [['Length', '158 mm'], ['Width', '36 mm']] },
+          { name: 'Paper Fork', img: 'assets/products/cutlery/fork.webp', specs: [['Length', '158 mm'], ['Width', '36 mm']] },
+          { name: 'Paper Knife', img: 'assets/products/cutlery/knife.webp', specs: [['Length', '158 mm'], ['Width', '25 mm']] },
+          { name: 'Paper Dessert Spoon', img: 'assets/products/cutlery/dessert-spoon.webp', specs: [['Length', '95 mm'], ['Width', '25 mm']] },
+        ] },
+    ];
+
+    const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+    // ---- catalogue ----
+    const catalogue = document.getElementById('catalogue');
+    CATEGORIES.forEach((c) => {
+      const sec = h('section', 'cat'); sec.id = c.id; sec.setAttribute('aria-labelledby', c.id + '-title');
+      const head = h('div', 'cat-head');
+      const txt = h('div');
+      const t = h('h2', null, c.title); t.id = c.id + '-title';
+      txt.append(t, h('p', null, c.blurb));
+      head.append(txt, h('span', 'count', c.items.length + ' products'));
+
+      const grid = h('ul', 'grid');
+      grid.setAttribute('data-reveal-children', '');   // cards fade up on scroll (assets/motion-effects.js)
+      c.items.forEach((p) => {
+        const li = h('li', 'card');
+        const thumb = h('div', 'thumb');
+        const img = new Image(); img.src = p.img; img.alt = p.name; img.loading = 'lazy'; img.decoding = 'async';
+        img.width = 320; img.height = 240;
+        img.onerror = () => { img.replaceWith(h('span', 'fallback', c.initial)); };
+        thumb.append(img);
+
+        const body = h('div', 'body');
+        const dl = h('dl', 'specs');
+        p.specs.forEach(([k, v]) => dl.append(h('dt', null, k), h('dd', null, v)));
+        const a = h('a', 'enquire', 'Enquire →');
+        a.href = '/contact?product=' + encodeURIComponent(p.name);
+        a.setAttribute('aria-label', 'Enquire about ' + p.name);
+        body.append(h('h3', null, p.name), dl, a);
+
+        li.append(thumb, body);
+        grid.append(li);
+      });
+      sec.append(head, grid);
+      catalogue.append(sec);
+    });
+
+    // ---- category filter (also deep-linkable: products.html#bowls) ----
+    const filters = document.getElementById('filters');
+    const total = CATEGORIES.reduce((n, c) => n + c.items.length, 0);
+    const chips = [{ id: 'all', title: 'All', n: total }].concat(CATEGORIES.map((c) => ({ id: c.id, title: c.title, n: c.items.length })));
+    const chipEls = chips.map((c) => {
+      const b = h('button', 'chip', c.title); b.type = 'button'; b.dataset.id = c.id;
+      b.append(h('span', 'n', '(' + c.n + ')'));
+      b.addEventListener('click', () => select(c.id, true));
+      filters.append(b);
+      return b;
+    });
+
+    function select(id, push) {
+      if (id !== 'all' && !CATEGORIES.some((c) => c.id === id)) id = 'all';
+      chipEls.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+      document.querySelectorAll('.cat').forEach((s) => { s.hidden = id !== 'all' && s.id !== id; });
+      const active = chipEls.find((b) => b.dataset.id === id);
+      // scroll only the chip strip sideways — scrollIntoView would also jump the page vertically
+      if (active) filters.scrollLeft = active.offsetLeft - filters.offsetLeft - 16;
+      if (push) {
+        history.replaceState(null, '', id === 'all' ? location.pathname : '#' + id);
+        document.getElementById('main').scrollIntoView({ block: 'start' });
+        // replay the card entrance for the cards now on screen
+        const onScreen = [...document.querySelectorAll('.cat:not([hidden]) .card')]
+          .filter((el) => el.getBoundingClientRect().top < window.innerHeight);
+        window.bnMotion?.enter(onScreen);
+      }
+    }
+    select(location.hash.slice(1) || 'all', false);
+    window.addEventListener('hashchange', () => select(location.hash.slice(1) || 'all', false));
+  </script>
+</body>
+</html>

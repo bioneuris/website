@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Bioneuris – About Us</title>
+  <meta name="description" content="Bioneuris turns sugarcane bagasse into compostable, plastic-free tableware in Ahmedabad, Gujarat. Our mission, vision and process." />
+  <link rel="canonical" href="https://bioneuris.vercel.app/about" />
+  <!-- link previews (WhatsApp, LinkedIn, Facebook, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bioneuris" />
+  <meta property="og:title" content="Bioneuris – About Us" />
+  <meta property="og:description" content="Bioneuris turns sugarcane bagasse into compostable, plastic-free tableware in Ahmedabad, Gujarat. Our mission, vision and process." />
+  <meta property="og:url" content="https://bioneuris.vercel.app/about" />
+  <meta property="og:image" content="https://bioneuris.vercel.app/assets/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Bioneuris bagasse plates, bowls, clamshell, containers, cup and cutlery" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#fdfcf8" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="assets/site.css" rel="stylesheet" />
+  <script src="assets/vendor/motion.js" defer></script>
+  <script src="assets/motion-effects.js" defer></script>
+  <!-- shared colours, base, header and footer: assets/site.css -->
+  <style>
+    :root {
+      --amber: #7a5a2a;
+      --amber-tint: #f6efdd;
+    }
+    p { margin: 0; }
+
+    section { padding: 64px 0; }
+    .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--green-tint); color: var(--green-dark); font-size: 12.5px; font-weight: 700; letter-spacing: .06em; margin-bottom: 16px; }
+    .sec-head { max-width: 640px; margin-bottom: 32px; }
+    .sec-head h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin-bottom: 8px; }
+    .sec-head p { color: var(--ink-soft); font-size: 16px; }
+
+    /* intro */
+    .intro { padding-top: 56px; }
+    .intro .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+    .intro h1 { font-size: clamp(2.1rem, 4.4vw, 3.2rem); line-height: 1.1; margin-bottom: 20px; }
+    .intro p { font-size: 16.5px; line-height: 1.8; color: var(--ink-soft); }
+    .intro p + p { margin-top: 14px; }
+    .intro-img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center top; border-radius: 28px; box-shadow: 0 24px 48px -30px rgba(43, 42, 34, .4); }
+    .stats { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 28px; padding: 0; list-style: none; }
+    .stats strong { display: block; font-family: 'Lora', serif; font-size: 26px; color: var(--green-dark); line-height: 1.1; }
+    .stats span { font-size: 14px; color: var(--ink-soft); }
+
+    /* mission / vision */
+    .mv { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .mv-card { border-radius: 24px; padding: 32px; }
+    .mv-card.mission { background: #eef5ec; border: 1px solid #d8e8d3; }
+    .mv-card.vision { background: var(--amber-tint); border: 1px solid #ecdfbf; }
+    .mv-icon { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #fff; }
+    .mission .mv-icon { background: var(--green); }
+    .vision .mv-icon { background: #9a7434; }
+    .mv-card h2 { font-size: 22px; margin: 16px 0 12px; }
+    .mission h2 { color: var(--green-dark); }
+    .vision h2 { color: var(--amber); }
+    .mv-card p { font-size: 15px; line-height: 1.75; color: var(--ink-soft); }
+    .mv-card p + p { margin-top: 12px; }
+
+    /* process */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0; margin: 0; list-style: none; counter-reset: step; }
+    .step { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s, border-color .25s; }
+    .step:hover { transform: translateY(-4px); border-color: #cfe0ca; box-shadow: 0 16px 32px -18px rgba(47, 100, 64, .35); }
+    .step img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #fdfcf8; border-bottom: 1px solid var(--line); }
+    .step-body { padding: 18px 20px 22px; }
+    .step-num { font-family: 'Lora', serif; font-size: 26px; font-weight: 700; color: var(--green); line-height: 1; }
+    .step h3 { font-family: 'Karla', sans-serif; font-size: 17px; font-weight: 700; margin: 10px 0 6px; }
+    .step p { font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); }
+    .journey-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 24px; font-weight: 700; text-decoration: none; }
+    .journey-link:hover { text-decoration: underline; }
+
+    /* features */
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 0; margin: 0; list-style: none; }
+    .feature { display: flex; gap: 16px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px; transition: transform .25s cubic-bezier(.2,.7,.2,1), border-color .25s; }
+    .feature:hover { transform: translateY(-3px); border-color: #cfe0ca; }
+    .f-icon { width: 46px; height: 46px; flex: none; border-radius: 14px; background: var(--green-tint); display: flex; align-items: center; justify-content: center; }
+    .f-icon svg { width: 22px; height: 22px; }
+    .feature h3 { font-family: 'Karla', sans-serif; font-size: 16.5px; font-weight: 700; margin-bottom: 4px; }
+    .feature p { font-size: 14.5px; color: var(--ink-soft); }
+
+    /* closing */
+    .closing { background: var(--green-dark); color: #eef4ec; border-radius: 28px; padding: 44px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center; }
+    .closing h2 { color: #fff; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .closing p { margin-top: 10px; color: #cfe0ca; }
+    .closing .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+    .btn { display: inline-block; text-align: center; text-decoration: none; font-weight: 700; font-size: 15px; padding: 13px 22px; border-radius: 999px; transition: transform .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-light { background: #fff; color: var(--green-dark); }
+    .btn-ghost { color: #fff; border: 1.5px solid rgba(255, 255, 255, .45); }
+
+    @media (max-width: 1000px) {
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .features { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .intro .wrap { grid-template-columns: 1fr; gap: 28px; }
+      .mv { grid-template-columns: 1fr; }
+      .closing { grid-template-columns: 1fr; padding: 32px 24px; }
+      .closing .actions { justify-content: flex-start; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 44px 0; }
+      .intro { padding-top: 32px; }
+      .steps, .features { grid-template-columns: 1fr; }
+      .mv-card { padding: 24px 20px; }
+      .closing .actions { flex-direction: column; align-items: stretch; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Bioneuris home"><img src="assets/bioneuris-logo.webp" alt="" width="36" height="36" />Bioneuris</a>
+      <nav class="nav" aria-label="Main">
+        <a class="hide-sm" href="/">Our Journey</a>
+        <a href="/about" aria-current="page">About</a>
+        <a href="/products">Products</a>
+        <a class="cta" href="/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- intro -->
+    <section class="intro" aria-labelledby="about-title">
+      <div class="wrap">
+        <div>
+          <span class="pill">ABOUT US</span>
+          <h1 id="about-title">Reshaping the tableware industry, sustainably.</h1>
+          <p>Bioneuris is a manufacturer of high-quality bagasse-based tableware. Bagasse is the fibrous residue left behind after sugarcane juice extraction, a renewable byproduct we transform into biodegradable, compostable alternatives to traditional plastic and paper products.</p>
+          <p>We are committed to sustainability and innovation, working to reshape the tableware industry with eco-friendly solutions that don’t compromise on strength, safety, or style.</p>
+          <ul class="stats">
+            <li><strong>100%</strong><span>Compostable</span></li>
+            <li><strong>0</strong><span>Plastic or PFAS</span></li>
+            <li><strong>37</strong><span>Products in the range</span></li>
+          </ul>
+        </div>
+        <img class="intro-img" src="assets/about-product-photo.webp" alt="Bioneuris bagasse tableware" width="800" height="600" fetchpriority="high" />
+      </div>
+    </section>
+
+    <!-- mission / vision -->
+    <section aria-label="Mission and vision" style="padding-top:0">
+      <div class="wrap mv" data-reveal-children>
+        <article class="mv-card mission">
+          <span class="mv-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+          <h2>Our Mission</h2>
+          <p>To deliver innovative, sustainable, bagasse-based tableware that meets the diverse needs of our customers while minimizing environmental impact. We promote a circular economy by transforming sugarcane waste into value-added products for a greener future.</p>
+          <p>Our manufacturing follows strict quality control standards, using premium raw materials and modern machinery to guarantee consistency, durability, and safety.</p>
+        </article>
+        <article class="mv-card vision">
+          <span class="mv-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <h2>Our Vision</h2>
+          <p>To become a global leader in bagasse-based tableware, recognized for sustainability, innovation, and customer satisfaction. We envision a world where plastic and paper tableware are fully replaced by eco-friendly alternatives, supporting a thriving circular economy for generations to come.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- process -->
+    <section aria-labelledby="process-title" style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2 id="process-title">From Sugarcane to Your Table</h2>
+          <p>What would be farm waste becomes sturdy tableware, and then goes back to the soil.</p>
+        </div>
+        <ol class="steps" data-reveal-children>
+          <li class="step">
+            <img src="assets/home/sugar-mill.webp" alt="" width="1536" height="1024" loading="lazy" />
+            <div class="step-body"><div class="step-num" aria-hidden="true">01</div><h3>Sugarcane is crushed</h3><p>Juice is extracted for sugar, leaving the fibrous stalk behind.</p></div>
+          </li>
+          <li class="step">
+            <img src="assets/home/bagasse-pulp.webp" alt="" width="1536" height="1024" loading="lazy" />
+            <div class="step-body"><div class="step-num" aria-hidden="true">02</div><h3>Fibre becomes pulp</h3><p>That leftover fibre, bagasse, is collected and turned into pulp.</p></div>
+          </li>
+          <li class="step">
+            <img src="assets/home/moulding-press.webp" alt="" width="1536" height="1024" loading="lazy" />
+            <div class="step-body"><div class="step-num" aria-hidden="true">03</div><h3>Pressed into shape</h3><p>The pulp is moulded and heat-pressed into plates, bowls and boxes.</p></div>
+          </li>
+          <li class="step">
+            <img src="assets/home/back-to-soil.webp" alt="" width="1536" height="1024" loading="lazy" />
+            <div class="step-body"><div class="step-num" aria-hidden="true">04</div><h3>Back to the soil</h3><p>After use it composts naturally, with no plastic left behind.</p></div>
+          </li>
+        </ol>
+        <a class="journey-link" href="/">Fly through the whole journey <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- why choose -->
+    <section aria-labelledby="why-title" style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2 id="why-title">Why Choose Bioneuris?</h2>
+          <p>Our plant-based tableware contains zero plastic, is compostable, and is a healthier choice for you and the planet.</p>
+        </div>
+        <ul class="features" data-reveal-children>
+          <li class="feature"><span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#3f7d52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><rect x="4.5" y="7.5" width="10" height="9" rx="1"/><circle cx="18" cy="10" r="1"/><line x1="16" y1="15.5" x2="20" y2="15.5"/></svg></span><div><h3>Microwave Safe</h3><p>Heat food directly in the container.</p></div></li>
+          <li class="feature"><span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#3f7d52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></svg></span><div><h3>Food Contact Safe</h3><p>Safe for direct food contact.</p></div></li>
+          <li class="feature"><span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#3f7d52" stroke="#3f7d52" stroke-width="1" stroke-linejoin="round"><polygon points="12 2.5 14.9 8.6 21.5 9.3 16.7 13.8 18 20.4 12 17 6 20.4 7.3 13.8 2.5 9.3 9.1 8.6"/></svg></span><div><h3>Exceptional Quality</h3><p>Rigorous quality control on every batch.</p></div></li>
+          <li class="feature"><span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#3f7d52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C12 3 5.5 11.2 5.5 15.8C5.5 19.5 8.4 22 12 22C15.6 22 18.5 19.5 18.5 15.8C18.5 11.2 12 3 12 3Z"/></svg></span><div><h3>Water &amp; Oil Proof</h3><p>Leak-resistant, sturdy performance.</p></div></li>
+          <li class="feature"><span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#3f7d52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C10 4 4 10 4 18C12 18 20 14 20 4Z"/><path d="M5 19C9 13 13 9 19 5"/></svg></span><div><h3>Renewable Plant Fibers</h3><p>Made from sugarcane bagasse.</p></div></li>
+          <li class="feature"><span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#3f7d52" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="6" y1="18" x2="18" y2="6"/></svg></span><div><h3>PFAS Free</h3><p>No harmful “forever chemicals”.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- closing -->
+    <section aria-labelledby="closing-title" style="padding-top:0">
+      <div class="wrap">
+        <div class="closing" data-reveal>
+          <div>
+            <h2 id="closing-title">Let’s replace plastic, together.</h2>
+            <p>Whether you need bulk orders or want to collaborate on sustainability initiatives, our team is ready to help.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-light" href="/products">Explore our products</a>
+            <a class="btn btn-ghost" href="/contact">Contact us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© Bioneuris · Ahmedabad, Gujarat, India</span>
+      <span><a href="/">Our journey</a> · <a href="/products">Products</a> · <a href="/contact">Contact</a> · <a href="mailto:bioneuris@gmail.com">bioneuris@gmail.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>

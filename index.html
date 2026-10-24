@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Bioneuris – From Sugarcane to Your Table</title>
+  <meta name="description" content="Bioneuris makes compostable, plastic-free bagasse tableware in Ahmedabad, Gujarat: plates, bowls, clamshells, lidded containers, straws and cutlery, from sugarcane fibre." />
+  <link rel="canonical" href="https://bioneuris.vercel.app/" />
+  <!-- link previews (WhatsApp, LinkedIn, Facebook, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bioneuris" />
+  <meta property="og:title" content="Bioneuris – From Sugarcane to Your Table" />
+  <meta property="og:description" content="Bioneuris makes compostable, plastic-free bagasse tableware in Ahmedabad, Gujarat: plates, bowls, clamshells, lidded containers, straws and cutlery, from sugarcane fibre." />
+  <meta property="og:url" content="https://bioneuris.vercel.app/" />
+  <meta property="og:image" content="https://bioneuris.vercel.app/assets/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Bioneuris bagasse plates, bowls, clamshell, containers, cup and cutlery" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- business details for Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://bioneuris.vercel.app/#organization",
+        "name": "Bioneuris",
+        "url": "https://bioneuris.vercel.app/",
+        "logo": "https://bioneuris.vercel.app/assets/bioneuris-logo-512.png",
+        "description": "Manufacturer of compostable, plastic-free bagasse tableware in Ahmedabad, Gujarat.",
+        "email": "bioneuris@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "addressCountry": "IN" },
+        "contactPoint": [
+          { "@type": "ContactPoint", "contactType": "sales", "telephone": "+91-99980-68755", "email": "bioneuris@gmail.com" },
+          { "@type": "ContactPoint", "contactType": "sales", "telephone": "+91-94288-63154" }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://bioneuris.vercel.app/#website",
+        "name": "Bioneuris",
+        "url": "https://bioneuris.vercel.app/",
+        "publisher": { "@id": "https://bioneuris.vercel.app/#organization" }
+      }
+    ]
+  }
+  </script>
+  <meta name="theme-color" content="#fdfcf8" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Brand theme for the scroll-world engine (matches index.html's oklch palette). */
+    :root, .sw-root {
+      --sw-bg: #fdfcf8;          /* matches the generated scene backgrounds */
+      --sw-ink: #2b2a22;         /* oklch(0.26 0.02 100) */
+      --sw-ink-soft: #6b685c;    /* oklch(0.48 0.02 100) */
+      --sw-accent: #3b7a4a;      /* oklch(0.5 0.1 150) — brand green */
+      --sw-font-display: 'Lora', Georgia, serif;
+      --sw-font-body: 'Karla', system-ui, sans-serif;
+    }
+    body { margin: 0; background: var(--sw-bg); }
+    .sw-brand__mark { width: 30px; height: 30px; border-radius: 0; box-shadow: none; background: url('assets/bioneuris-logo.webp') center / contain no-repeat; }
+    /* page links injected next to the engine's top-bar button */
+    .bn-links { display: flex; align-items: center; gap: 6px; }
+    .bn-links a { text-decoration: none; font-weight: 600; font-size: .9rem; color: var(--sw-ink); padding: 10px 14px; border-radius: 999px; background: color-mix(in srgb, #fff 60%, transparent); backdrop-filter: blur(8px); transition: background .2s; }
+    .bn-links a:hover { background: #fff; }
+    @media (max-width: 600px) { .bn-links .bn-hide-sm { display: none; } .bn-links a { padding: 9px 12px; } }
+    /* phones: the copy sits over the scene, so fade the bottom of the picture behind it,
+       darken the eyebrow for contrast, and keep only the scroll icon (its label collided with the tags) */
+    @media (max-width: 860px) {
+      .sw-copylayer::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none;
+        background: linear-gradient(to top, var(--sw-bg) 35%, color-mix(in srgb, var(--sw-bg) 80%, transparent) 65%, transparent); }
+      .sw-copy__eyebrow { color: color-mix(in srgb, var(--sw-accent) 70%, #000); }
+      .sw-hint span { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="top"></div>
+  <div id="world"></div>
+
+  <script src="scrub-engine.js"></script>
+  <script>
+    // Scene media: `still` is the poster (and the reduced-motion fallback); `clip` is the
+    // scroll-scrubbed camera flight. Placeholders are in place until the Higgsfield/Monid
+    // renders exist (see .claude/skills/scroll-world) — drop the encoded clips into
+    // assets/home/vid/ and fill in `clip` + `connectors` below.
+    mountScrollWorld(document.getElementById('world'), {
+      brand: { name: 'Bioneuris', href: '/' },
+      cta: { label: 'Our products', href: '/products' },
+      hint: 'scroll to follow the fibre',
+      diveScroll: 1.3,
+      connScroll: 0.9,
+      sections: [
+        {
+          id: 'fields', label: 'Sugarcane Fields',
+          still: 'assets/home/cane-fields.webp',
+          accent: '#5f9a4a',
+          scroll: 1.6, linger: 0.4,
+          eyebrow: '100% compostable & biodegradable',
+          title: 'It starts in the cane fields.',
+          body: 'Every Bioneuris plate begins as sugarcane grown across India, a fast-renewing crop harvested every year.',
+          tags: ['Renewable', 'Plant-based'],
+        },
+        {
+          id: 'mill', label: 'The Mill',
+          still: 'assets/home/sugar-mill.webp',
+          accent: '#b58a3c',
+          eyebrow: 'Step 1 · Sugarcane is crushed',
+          title: 'Juice out. Fibre left behind.',
+          body: 'Mills extract the juice for sugar, leaving the fibrous stalk, bagasse, that would otherwise be burned or dumped.',
+          tags: ['Zero new crops', 'Upcycled waste'],
+        },
+        {
+          id: 'pulp', label: 'Bagasse Pulp',
+          still: 'assets/home/bagasse-pulp.webp',
+          accent: '#a88a4f',
+          eyebrow: 'Step 2 · Fibre becomes pulp',
+          title: 'Waste becomes raw material.',
+          body: 'We collect that leftover fibre and turn it into a clean, food-grade pulp, with no plastic and no PFAS.',
+          tags: ['PFAS free', 'Food contact safe'],
+        },
+        {
+          id: 'press', label: 'Moulding',
+          still: 'assets/home/moulding-press.webp',
+          accent: '#3b7a4a',
+          eyebrow: 'Step 3 · Pressed into shape',
+          title: 'Heat, pressure, precision.',
+          body: 'The pulp is moulded and heat-pressed into sturdy plates, bowls and boxes, with strict quality control on every batch.',
+          tags: ['Water & oil proof', 'Microwave safe'],
+        },
+        {
+          id: 'range', label: 'The Range',
+          still: 'assets/home/range.webp',
+          accent: '#4f8a5b',
+          scroll: 1.6, linger: 0.4,
+          eyebrow: 'Made in Ahmedabad, Gujarat',
+          title: 'Tableware for every table.',
+          body: 'Round and compartment plates, bowls, clamshells, lidded containers, sipper lids, straws and cutlery.',
+          tags: ['Freezable', 'Ovenable', 'Food grade'],
+        },
+        {
+          id: 'soil', label: 'Back to the Soil',
+          still: 'assets/home/back-to-soil.webp',
+          accent: '#5f9a4a',
+          scroll: 1.5, linger: 0.35,
+          eyebrow: 'Step 4 · Back to the soil',
+          title: 'Then it goes home.',
+          body: 'After use it composts naturally, with no plastic left behind. Nature’s waste, back to nature.',
+          tags: ['Compostable', 'Plastic-free'],
+          cta: { primary: { label: 'Explore our products', href: '/products' },
+                 secondary: { label: 'Get in touch', href: '/contact' } },
+        },
+      ],
+      // length === sections.length - 1. Empty slots crossfade directly between scenes;
+      // fill with frame-locked connector renders (SKILL.md Step 5) for the seamless flight.
+      connectors: [null, null, null, null, null],
+    });
+
+    // The engine's top bar has a single CTA slot; add the other page links beside it.
+    (function () {
+      const bar = document.querySelector('.sw-topbar');
+      if (!bar) return;
+      const links = document.createElement('div');
+      links.className = 'bn-links';
+      links.innerHTML = '<a href="/about">About</a><a class="bn-hide-sm" href="/contact">Contact</a>';
+      const cta = bar.querySelector('.sw-topcta');
+      bar.insertBefore(links, cta);
+      if (cta) links.appendChild(cta);
+    })();
+  </script>
+</body>
+</html>

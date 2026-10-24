@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Page not found – Bioneuris</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#fdfcf8" />
+  <!-- This page can be shown at any address, so every path here starts with "/" -->
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="/assets/site.css" rel="stylesheet" />
+  <!-- shared colours, base, header and footer: assets/site.css -->
+  <style>
+    body { min-height: 100vh; display: flex; flex-direction: column; }
+    main { flex: 1; display: flex; align-items: center; padding: 64px 0 80px; }
+    .lost { max-width: 620px; }
+    .code { font-family: 'Lora', Georgia, serif; font-weight: 700; font-size: clamp(4.5rem, 14vw, 7.5rem); line-height: 1; color: var(--green-tint); -webkit-text-stroke: 2px var(--green); margin-bottom: 20px; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; margin-bottom: 14px; }
+    .lost p { font-size: 16.5px; line-height: 1.75; color: var(--ink-soft); margin: 0 0 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-block; text-decoration: none; font-weight: 700; font-size: 15px; padding: 13px 22px; border-radius: 999px; transition: transform .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-soft { background: var(--green-tint); color: var(--green-dark); }
+    @media (max-width: 600px) {
+      main { padding: 40px 0 56px; }
+      .actions { flex-direction: column; align-items: stretch; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Bioneuris home"><img src="/assets/bioneuris-logo.webp" alt="" width="36" height="36" />Bioneuris</a>
+      <nav class="nav" aria-label="Main">
+        <a class="hide-sm" href="/">Our Journey</a>
+        <a href="/about">About</a>
+        <a href="/products">Products</a>
+        <a class="cta" href="/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <div class="lost">
+        <div class="code" aria-hidden="true">404</div>
+        <h1>We couldn’t find that page.</h1>
+        <p>The link may be old or mistyped. Everything we make is on the products page, and we’re happy to help you find the right size.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/products">See our products</a>
+          <a class="btn btn-soft" href="/">Go to the home page</a>
+          <a class="btn btn-soft" href="/contact">Contact us</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© Bioneuris · Ahmedabad, Gujarat, India</span>
+      <span><a href="/">Our journey</a> · <a href="/products">Products</a> · <a href="/contact">Contact</a> · <a href="mailto:bioneuris@gmail.com">bioneuris@gmail.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>

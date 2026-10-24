@@ -1,0 +1,51 @@
+/* Shared styles for about.html, products.html, contact.html and 404.html:
+   colours, base elements, the header and the footer.
+   Each page's own <style> block loads after this file, so page rules win over these.
+   index.html doesn't use this file: the scroll engine brings its own styles. */
+
+:root {
+  --bg: #fdfcf8;
+  --surface: #ffffff;
+  --ink: #2b2a22;
+  --ink-soft: #6b685c;
+  --line: #e8e6dc;
+  --green: #3b7a4a;
+  --green-dark: #2f6440;
+  --green-tint: #e6f0e3;
+}
+* { box-sizing: border-box; }
+html { -webkit-tap-highlight-color: transparent; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Karla', system-ui, sans-serif; line-height: 1.5; }
+img { max-width: 100%; display: block; }
+a { color: var(--green); }
+h1, h2, h3 { font-family: 'Lora', Georgia, serif; text-wrap: balance; margin: 0; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.skip { position: absolute; left: 16px; top: -100px; z-index: 100; padding: 10px 16px; border-radius: 8px; background: var(--green); color: #fff; font-weight: 600; text-decoration: none; }
+.skip:focus { top: 16px; }
+
+/* header */
+.top { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: 'Lora', serif; font-weight: 700; font-size: 20px; }
+.brand img { width: 36px; height: 36px; object-fit: contain; }
+.nav { display: flex; align-items: center; gap: 4px; }
+.nav a { white-space: nowrap; text-decoration: none; color: var(--ink-soft); font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: 999px; transition: background .2s, color .2s; }
+.nav a:hover { background: var(--green-tint); color: var(--green-dark); }
+.nav a[aria-current="page"] { color: var(--green-dark); background: var(--green-tint); }
+.nav .cta { background: var(--green); color: #fff; margin-left: 6px; }
+.nav .cta:hover { background: var(--green-dark); color: #fff; }
+
+/* footer */
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--ink-soft); font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer a { color: var(--ink-soft); }
+
+@media (max-width: 600px) {
+  .wrap { padding: 0 16px; }
+  .nav a { padding: 8px 10px; font-size: 14px; }
+  .nav .hide-sm { display: none; }
+}
+/* small phones: logo only (the link keeps its aria-label), tighter nav */
+@media (max-width: 400px) { .brand { font-size: 0; gap: 0; } .nav { gap: 2px; } .nav a { padding: 7px 9px; } }
