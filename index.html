@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Bagasse Tableware Supplier &amp; Exporter in India | Bioneuris</title>
-  <meta name="description" content="Compostable bagasse plates, bowls, clamshells and lidded containers, plus paper straws and cutlery. Supplied across India and exported from Ahmedabad, Gujarat." />
+  <title>Bagasse Tableware Supplier &amp; Exporter in India | EarthPlatter</title>
+  <meta name="description" content="EarthPlatter supplies compostable bagasse plates, bowls, clamshells and containers, plus paper straws and cutlery, from Ahmedabad, Gujarat to India and abroad." />
   <link rel="canonical" href="https://bioneuris.vercel.app/" />
   <!-- link previews (WhatsApp, LinkedIn, Facebook, X) -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Bioneuris" />
-  <meta property="og:title" content="Bagasse Tableware Supplier &amp; Exporter in India | Bioneuris" />
-  <meta property="og:description" content="Compostable bagasse plates, bowls, clamshells and lidded containers, plus paper straws and cutlery. Supplied across India and exported from Ahmedabad, Gujarat." />
+  <meta property="og:site_name" content="EarthPlatter" />
+  <meta property="og:title" content="Bagasse Tableware Supplier &amp; Exporter in India | EarthPlatter" />
+  <meta property="og:description" content="EarthPlatter supplies compostable bagasse plates, bowls, clamshells and containers, plus paper straws and cutlery, from Ahmedabad, Gujarat to India and abroad." />
   <meta property="og:url" content="https://bioneuris.vercel.app/" />
   <meta property="og:image" content="https://bioneuris.vercel.app/assets/share.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Bioneuris bagasse plates, bowls, clamshell, containers, cup and cutlery" />
+  <meta property="og:image:alt" content="EarthPlatter logo above bagasse plates, bowls, a clamshell, containers, a cup and cutlery" />
   <meta name="twitter:card" content="summary_large_image" />
   <!-- business details for Google -->
   <script type="application/ld+json">
@@ -25,9 +25,11 @@
       {
         "@type": "Organization",
         "@id": "https://bioneuris.vercel.app/#organization",
-        "name": "Bioneuris",
+        "name": "EarthPlatter",
+        "alternateName": "Earth Platter",
         "url": "https://bioneuris.vercel.app/",
-        "logo": "https://bioneuris.vercel.app/assets/bioneuris-logo-512.png",
+        "logo": "https://bioneuris.vercel.app/assets/earthplatter-logo-512.png",
+        "slogan": "Compostable tableware from sugarcane",
         "description": "Supplier and exporter of compostable, plastic-free bagasse tableware, based in Ahmedabad, Gujarat, India.",
         "areaServed": "Worldwide",
         "email": "bioneuris@gmail.com",
@@ -40,7 +42,8 @@
       {
         "@type": "WebSite",
         "@id": "https://bioneuris.vercel.app/#website",
-        "name": "Bioneuris",
+        "name": "EarthPlatter",
+        "alternateName": "Earth Platter",
         "url": "https://bioneuris.vercel.app/",
         "publisher": { "@id": "https://bioneuris.vercel.app/#organization" }
       }
@@ -49,6 +52,9 @@
   </script>
   <meta name="theme-color" content="#fdfcf8" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <!-- the first scene is the largest thing on screen; the engine lazy-loads it, so fetch it early -->
+  <link rel="preload" as="image" href="assets/home/cane-fields.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -63,12 +69,20 @@
       --sw-font-body: 'Karla', system-ui, sans-serif;
     }
     body { margin: 0; background: var(--sw-bg); }
-    .sw-brand__mark { width: 30px; height: 30px; border-radius: 0; box-shadow: none; background: url('assets/bioneuris-logo.webp') center / contain no-repeat; }
+    /* logo: the engine's brand slot shows the emblem, and the wordmark artwork stands in for its
+       text name (the text stays in the link, invisible, so screen readers still read "EarthPlatter") */
+    .sw-brand { gap: 9px; flex: none; }
+    .sw-brand__mark { width: 40px; height: 40px; border-radius: 0; box-shadow: none; background: url('assets/earthplatter-emblem.webp') center / contain no-repeat; }
+    .sw-brand__name { width: 128px; height: 19px; font-size: 0; color: transparent; background: url('assets/earthplatter-wordmark.webp') left center / contain no-repeat; }
     /* page links injected next to the engine's top-bar button */
     .bn-links { display: flex; align-items: center; gap: 6px; }
     .bn-links a { text-decoration: none; font-weight: 600; font-size: .9rem; color: var(--sw-ink); padding: 10px 14px; border-radius: 999px; background: color-mix(in srgb, #fff 60%, transparent); backdrop-filter: blur(8px); transition: background .2s; }
     .bn-links a:hover { background: #fff; }
     @media (max-width: 600px) { .bn-links .bn-hide-sm { display: none; } .bn-links a { padding: 9px 12px; } }
+    /* phones: a smaller logo (same steps as assets/site.css), emblem only on the narrowest */
+    @media (max-width: 600px) { .sw-brand { gap: 8px; } .sw-brand__mark { width: 34px; height: 34px; } .sw-brand__name { width: 108px; height: 16px; } }
+    @media (max-width: 420px) { .sw-brand { gap: 6px; } .sw-brand__mark { width: 30px; height: 30px; } .sw-brand__name { width: 94px; height: 14px; } }
+    @media (max-width: 380px) { .sw-brand__name { display: none; } .sw-brand__mark { width: 34px; height: 34px; } }
     /* phones: the copy sits over the scene, so fade the bottom of the picture behind it,
        darken the eyebrow for contrast, and keep only the scroll icon (its label collided with the tags) */
     @media (max-width: 860px) {
@@ -118,9 +132,9 @@
        JavaScript read. Keep it in step with the scene copy below and with the product range. -->
   <main class="bn-home" id="main">
     <div class="bn-wrap">
-      <p class="bn-eyebrow">Bioneuris · Ahmedabad, Gujarat, India</p>
+      <p class="bn-eyebrow">EarthPlatter · Ahmedabad, Gujarat, India</p>
       <h1>Bagasse tableware supplier and exporter in India</h1>
-      <p class="bn-lead">Bioneuris supplies compostable tableware made from sugarcane bagasse, the fibre left over after sugarcane is crushed for its juice. Our range covers round and compartment plates, meal trays, bowls, hinged clamshells and lidded containers, with no plastic and no PFAS. We also supply paper straws and paper cutlery. All 37 products are listed with exact sizes, for restaurants, caterers, cloud kitchens, events and distributors. We deliver across India and export to buyers in other countries. Tell us what you serve and how many, and we’ll reply with sizes, samples and a quote.</p>
+      <p class="bn-lead">EarthPlatter supplies compostable tableware made from sugarcane bagasse, the fibre left over after sugarcane is crushed for its juice. Our range covers round and compartment plates, meal trays, bowls, hinged clamshells and lidded containers, with no plastic and no PFAS. We also supply paper straws and paper cutlery. All 37 products are listed with exact sizes, for restaurants, caterers, cloud kitchens, events and distributors. We deliver across India and export to buyers in other countries. Tell us what you serve and how many, and we’ll reply with sizes, samples and a quote.</p>
       <div class="bn-actions">
         <a class="bn-btn bn-btn--primary" href="/contact?product=Bulk%20order">Get a bulk quote</a>
         <a class="bn-btn" href="/products">See all 37 products</a>
@@ -140,7 +154,7 @@
 
       <h2>From sugarcane to your table</h2>
       <ol class="bn-steps">
-        <li><h3>It starts in the cane fields</h3><p>Every Bioneuris plate begins as sugarcane grown across India, a crop harvested every year.</p></li>
+        <li><h3>It starts in the cane fields</h3><p>Every EarthPlatter plate begins as sugarcane grown across India, a crop harvested every year.</p></li>
         <li><h3>Sugarcane is crushed</h3><p>Mills extract the juice for sugar, leaving the fibrous stalk, bagasse, that would otherwise be burned or dumped.</p></li>
         <li><h3>Fibre becomes pulp</h3><p>That leftover fibre is cleaned and turned into a food-grade pulp, with no plastic and no PFAS.</p></li>
         <li><h3>Pressed into shape</h3><p>The pulp is moulded and heat-pressed into sturdy plates, bowls and boxes.</p></li>
@@ -150,7 +164,7 @@
     </div>
     <footer class="bn-foot">
       <div class="bn-wrap">
-        <span>© Bioneuris · Ahmedabad, Gujarat, India · <a href="tel:+919998068755">+91 99980 68755</a> · <a href="tel:+919428863154">+91 94288 63154</a> · <a href="mailto:bioneuris@gmail.com">bioneuris@gmail.com</a></span>
+        <span>© EarthPlatter · Ahmedabad, Gujarat, India · <a href="tel:+919998068755">+91 99980 68755</a> · <a href="tel:+919428863154">+91 94288 63154</a> · <a href="mailto:bioneuris@gmail.com">bioneuris@gmail.com</a></span>
         <span><a href="/about">About</a> · <a href="/products">Products</a> · <a href="/contact">Contact</a></span>
       </div>
     </footer>
@@ -163,7 +177,7 @@
     // renders exist (see .claude/skills/scroll-world) — drop the encoded clips into
     // assets/home/vid/ and fill in `clip` + `connectors` below.
     mountScrollWorld(document.getElementById('world'), {
-      brand: { name: 'Bioneuris', href: '/' },
+      brand: { name: 'EarthPlatter', href: '/' },
       cta: { label: 'Our products', href: '/products' },
       hint: 'scroll to follow the fibre',
       diveScroll: 1.3,
@@ -176,7 +190,7 @@
           scroll: 1.6, linger: 0.4,
           eyebrow: '100% compostable & biodegradable',
           title: 'It starts in the cane fields.',
-          body: 'Every Bioneuris plate begins as sugarcane grown across India, a fast-renewing crop harvested every year.',
+          body: 'Every EarthPlatter plate begins as sugarcane grown across India, a fast-renewing crop harvested every year.',
           tags: ['Renewable', 'Plant-based'],
         },
         {
@@ -238,6 +252,13 @@
     (function () {
       const bar = document.querySelector('.sw-topbar');
       if (!bar) return;
+      // name the logo link for screen readers (on small phones only the emblem shows)
+      bar.querySelector('.sw-brand')?.setAttribute('aria-label', 'EarthPlatter home');
+      // the scene dots' text labels are hidden on phones, so name the buttons directly
+      document.querySelectorAll('.sw-route__dot').forEach((dot) => {
+        const label = dot.querySelector('.sw-route__label')?.textContent.trim();
+        if (label) dot.setAttribute('aria-label', label);
+      });
       const links = document.createElement('div');
       links.className = 'bn-links';
       links.innerHTML = '<a href="/about">About</a><a class="bn-hide-sm" href="/contact">Contact</a>';

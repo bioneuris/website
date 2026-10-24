@@ -1,4 +1,4 @@
-/* Bioneuris page animations, built on Motion (assets/vendor/motion.js, global `Motion`).
+/* EarthPlatter page animations, built on Motion (assets/vendor/motion.js, global `Motion`).
  *
  * Hooks in the HTML:
  *   data-reveal            this element fades up when it scrolls into view

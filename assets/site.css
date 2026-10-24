@@ -28,8 +28,10 @@ h1, h2, h3 { font-family: 'Lora', Georgia, serif; text-wrap: balance; margin: 0;
 /* header */
 .top { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: 'Lora', serif; font-weight: 700; font-size: 20px; }
-.brand img { width: 36px; height: 36px; object-fit: contain; }
+/* logo: the round emblem plus the "EarthPlatter" wordmark, both cut from the logo artwork */
+.brand { display: flex; flex: none; align-items: center; gap: 9px; text-decoration: none; }
+.brand-mark { width: 40px; height: 40px; }
+.brand-name { width: auto; height: 19px; }
 .nav { display: flex; align-items: center; gap: 4px; }
 .nav a { white-space: nowrap; text-decoration: none; color: var(--ink-soft); font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: 999px; transition: background .2s, color .2s; }
 .nav a:hover { background: var(--green-tint); color: var(--green-dark); }
@@ -46,6 +48,12 @@ footer a { color: var(--ink-soft); }
   .wrap { padding: 0 16px; }
   .nav a { padding: 8px 10px; font-size: 14px; }
   .nav .hide-sm { display: none; }
+  .brand { gap: 8px; }
+  .brand-mark { width: 34px; height: 34px; }
+  .brand-name { height: 16px; }
 }
-/* small phones: logo only (the link keeps its aria-label), tighter nav */
-@media (max-width: 400px) { .brand { font-size: 0; gap: 0; } .nav { gap: 2px; } .nav a { padding: 7px 9px; } }
+/* phones: a smaller logo and a tighter nav, so both fit on one line */
+@media (max-width: 440px) { .nav { gap: 2px; } .nav a { padding: 7px 9px; } }
+@media (max-width: 420px) { .brand { gap: 6px; } .brand-mark { width: 30px; height: 30px; } .brand-name { height: 14px; } }
+/* narrowest phones: emblem only (the link keeps its aria-label) */
+@media (max-width: 380px) { .brand-name { display: none; } .brand-mark { width: 34px; height: 34px; } }

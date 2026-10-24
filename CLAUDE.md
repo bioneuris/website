@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-The marketing site for Bioneuris (bagasse-based compostable tableware, Ahmedabad, Gujarat). Bioneuris is a supplier, not a manufacturer: it has no factory. Never describe it as a manufacturer or say "we make/mould" or "made in Ahmedabad", and don't mention that it is a distributor either. Use "supplier" / "supplied from Ahmedabad". It delivers across India and exports, so titles and H1s say India (and "exporter"), with Ahmedabad, Gujarat in the descriptions and page text. Four static HTML pages with no build step and no framework:
+The marketing site for EarthPlatter (bagasse-based compostable tableware, Ahmedabad, Gujarat). The brand was called Bioneuris until October 2026. The email address (bioneuris@gmail.com), the web address (bioneuris.vercel.app), the Vercel project, the GitHub repo and this folder still carry the old name, but no page text should say Bioneuris. Write the name as one word, "EarthPlatter". EarthPlatter is a supplier, not a manufacturer: it has no factory. Never describe it as a manufacturer or say "we make/mould" or "made in Ahmedabad", and don't mention that it is a distributor either. Use "supplier" / "supplied from Ahmedabad". It delivers across India and exports, so titles and H1s say India (and "exporter"), with Ahmedabad, Gujarat in the descriptions and page text. Four static HTML pages with no build step and no framework:
 
 | Page | What it is |
 |---|---|
@@ -14,7 +14,7 @@ The marketing site for Bioneuris (bagasse-based compostable tableware, Ahmedabad
 | [contact.html](contact.html) | Contact details and the enquiry form |
 | [404.html](404.html) | Shown by Vercel for any address that doesn't exist |
 
-Shared colours, base styles, the header and the footer live in [assets/site.css](assets/site.css). Each page adds its own `<style>` block (loaded after site.css, so it wins) and an inline `<script>`. The header and footer **HTML** is still copied in about, products, contact and 404, so a nav or footer change must be made in all four. On index.html the scroll engine builds the top bar, and a small script at the bottom of the page adds the About and Contact links.
+Shared colours, base styles, the header and the footer live in [assets/site.css](assets/site.css). Each page adds its own `<style>` block (loaded after site.css, so it wins) and an inline `<script>`. The header and footer **HTML** is still copied in about, products, contact and 404, so a nav or footer change must be made in all four. On index.html the scroll engine builds the top bar, and a small script at the bottom of the page adds the About and Contact links, names the logo link for screen readers, and labels the scene dots (their text is hidden on phones). The header logo is two images, the round emblem and the "EarthPlatter" wordmark (see Images). index.html shows them through CSS on the engine's `.sw-brand__mark` and `.sw-brand__name`.
 
 ## Commands
 
@@ -39,7 +39,7 @@ The code is on GitHub at https://github.com/bioneuris/website (branch `main`). [
 
 ## Links and addresses
 
-- [vercel.json](vercel.json) turns on clean URLs: pages are served at `/`, `/about`, `/products` and `/contact`, and old `.html` addresses redirect there.
+- [vercel.json](vercel.json) turns on clean URLs: pages are served at `/`, `/about`, `/products` and `/contact`, and old `.html` addresses redirect there. It also sets basic security headers (`nosniff`, a referrer policy, same-origin framing, no camera/microphone/location).
 - Internal links use those clean, root-relative paths (`href="/products"`, `/contact?product=…`, `/products#bowls`), including the links in index.html's scroll-world config. Don't link to `*.html`.
 - 404.html can be shown at any address, so every path in it starts with `/` (`/assets/site.css`, not `assets/site.css`).
 - Adding a page means adding it to the nav in all four headers (and index.html's link script), plus `sitemap.xml` and the page's own canonical and preview tags (see below).
@@ -47,13 +47,16 @@ The code is on GitHub at https://github.com/bioneuris/website (branch `main`). [
 ## Search and link previews
 
 - Every page's `<head>` has a canonical link and Open Graph and Twitter tags pointing at **https://bioneuris.vercel.app**. The same address appears in `robots.txt`, `sitemap.xml` and the business details on index.html. If a custom domain is added, replace that address everywhere with a find-and-replace.
-- The preview image is [assets/share.jpg](assets/share.jpg) (1200×630, JPEG for WhatsApp compatibility). It was made from `originals/home/range.png`, with the logo and tagline set in Lora and Karla.
-- index.html carries the business details for Google as JSON-LD (Organization and WebSite: name, logo `assets/bioneuris-logo-512.png`, email, both phone numbers, Ahmedabad, Gujarat). Keep it in sync with the contact page if any of these change.
+- The plan is to move to **earthplatter.com** (still unregistered on 2026-10-25), or to **earthplatter.vercel.app** until then (free on the same date). Adding a domain to the Vercel project is done in the Vercel dashboard (Project → Settings → Domains) or with `npx vercel domains add`. After the move, also add a redirect in vercel.json from the old host to the new one.
+- The preview image is [assets/share.jpg](assets/share.jpg) (1200×630, JPEG for WhatsApp compatibility). It's built from `originals/home/range.png` and the logo artwork: the emblem, wordmark and tagline cut from the logo file and set side by side above the products.
+- index.html carries the business details for Google as JSON-LD (Organization and WebSite: name `EarthPlatter`, alternateName `Earth Platter`, slogan, logo `assets/earthplatter-logo-512.png`, email, both phone numbers, Ahmedabad, Gujarat). Keep it in sync with the contact page if any of these change.
 - Page titles and meta descriptions double as the preview text. Update `lastmod` in `sitemap.xml` when pages change significantly.
 
 ## Styling
 
-Plain CSS: shared rules in `assets/site.css`, page rules in each page's `<style>` block, with ordinary media queries (mostly 860px, 600px and 400px). Colours are CSS variables on `:root` (`--green: #3b7a4a`, `--ink`, `--bg: #fdfcf8`, …). Fonts are Lora (headings) and Karla (body) from Google Fonts. Each page already turns off CSS transitions under `prefers-reduced-motion`.
+Plain CSS: shared rules in `assets/site.css`, page rules in each page's `<style>` block, with ordinary media queries (mostly 860px and 600px). Colours are CSS variables on `:root` (`--green: #3b7a4a`, `--ink`, `--bg: #fdfcf8`, …). The logo's own colours are dark green `#275324`, brown `#866037` and leaf green `#52762e`; the site's UI greens sit well beside them and were kept. Fonts are Lora (headings) and Karla (body) from Google Fonts. Each page already turns off CSS transitions under `prefers-reduced-motion`.
+
+The header logo shrinks in steps so it fits on one line with the nav: emblem 40px plus a 19px-tall wordmark on desktop, 34px + 16px up to 600px, 30px + 14px up to 420px, and the emblem alone up to 380px. The same steps are in `assets/site.css` and in index.html's `<style>`, so change both together.
 
 ## Animations (Motion)
 
@@ -78,14 +81,19 @@ The engine builds everything with JavaScript, so below `#world` sits `<main clas
 - Every card has a Material row: sugarcane bagasse for plates, bowls, clamshells and containers; paper for straws and cutlery; paper with a foil coating for the foil-coated straws. Don't describe straws or cutlery as bagasse or sugarcane fibre.
 - The straws category was "Sipper Lids & Straws" (`#sippers`); it is now "Paper Straws" (`#straws`), and the filter script still accepts `#sippers`.
 - "Enquire" links go to `/contact?product=<name>`, which pre-fills the subject.
-- The contact form posts to FormSubmit (`formsubmit.co/ajax/bioneuris@gmail.com`). The first submission triggers a one-time activation email to that inbox. Country flags load from flagcdn.com.
+- The contact form posts to FormSubmit (`formsubmit.co/ajax/bioneuris@gmail.com`), with the subject "EarthPlatter website enquiry: …". The first submission triggers a one-time activation email to that inbox. Country flags load from flagcdn.com. If a branded email address is set up, change `CONTACT_EMAIL` and the mailto links in contact.html, the mailto link in every footer, and the JSON-LD on index.html.
 
 ## Images
 
 - `assets/` holds only files the site serves, all optimized:
   - product photos: `assets/products/<category>/<name>.webp`, max 720px, WebP quality about 88. The 7" and 9" round plate photos are cropped to 4:3 around the plate, because their originals are very wide.
   - scene stills (`assets/home/`) and `about-product-photo.webp`: native resolution, quality about 82. About now shows `assets/home/range.webp`; `about-product-photo.webp` is unused because it shows Gemini's ✦ mark. Replace it with a real product photo when there is one.
-  - logo: `bioneuris-logo.webp` (128px) for headers, `favicon.png` (96px) for the browser tab, and `bioneuris-logo-512.png` for Google's business details
+  - logo files, all cut from `originals/new_logo/EarthPlatter_Logo_Transparent_2x.png` (820×690, stacked: emblem, then the wordmark, then the tagline "compostable tableware from sugarcane"):
+    - `earthplatter-emblem.webp` (128px square) and `earthplatter-wordmark.webp` (66px tall): the header logo
+    - `favicon.png` (96px) and `/favicon.ico` (16, 32 and 48px): the emblem with its inside filled white, so it shows up on dark browser tabs
+    - `apple-touch-icon.png` (180px, on cream, because iOS fills transparent areas with black)
+    - `earthplatter-logo-512.png`: the emblem on white, for Google's business details
+  - The logo artwork is a raster cut-out with a faint white halo around the letters. It can't be seen on the site's light backgrounds, but clean the edges before putting the logo on a dark background. A vector (SVG) version from the designer would be sharper everywhere.
   - `share.jpg`: the link-preview image (see above)
 - Four product photos (500 ml and 750 ml containers, plain white and printed straws) show a faint ✦ in the bottom-right corner: Gemini's mark for AI-generated images. It's invisible on the white-background photos.
 - `originals/` holds the full-size source files in the same folder layout: the PNG originals, `products.zip`, and the unused hero photo and video. It isn't deployed or committed to git. Put new source files there and an optimized copy in `assets/`.
