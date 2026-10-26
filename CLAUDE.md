@@ -31,7 +31,7 @@ git push origin main
 ssh vizibix.in@ssh.gb.stackcp.com "cd ~/public_html/earthplatter && git pull"
 ```
 
-Vercel (linked project `bioneuris`, static, no build step) now only redirects bioneuris.vercel.app to earthplatter.com (the `redirects` rule in vercel.json, limited to that host so preview links still show the site). Redeploy it only when vercel.json changes:
+Vercel (linked project `bioneuris`, static, no build step) now only redirects to earthplatter.com. Its production address is earthplatter.vercel.app (bioneuris.vercel.app was removed from the project on 2026-10-26, so old links to it show Vercel's "deployment not found"). The `redirects` rules in vercel.json send each page to the same page on earthplatter.com. They're limited to those two hosts, so preview links still show the site, and "/" has its own rule because `/:path*` doesn't catch the home page. Redeploy only when vercel.json changes:
 
 ```powershell
 npx vercel           # preview
@@ -56,7 +56,7 @@ The code is on GitHub at https://github.com/bioneuris/website (branch `main`). [
 ## Search and link previews
 
 - Every page's `<head>` has a canonical link and Open Graph and Twitter tags pointing at **https://earthplatter.com** (no www). The same address appears in `robots.txt`, `sitemap.xml` and the business details on index.html. If the address ever changes, replace it everywhere with a find-and-replace.
-- **earthplatter.com** was registered at GoDaddy on 2026-10-26 and went live the same day on the ServerByte hosting, with document root `public_html/earthplatter`. Its nameservers at GoDaddy are ServerByte's, `ns1`–`ns4.serverbyt.in` (the server is 185.151.30.226). Its email (MX `mx.stackmail.com`) is 20i's StackMail. The old address bioneuris.vercel.app redirects every page to the same page on earthplatter.com.
+- **earthplatter.com** was registered at GoDaddy on 2026-10-26 and went live the same day on the ServerByte hosting, with document root `public_html/earthplatter`. Its nameservers at GoDaddy are ServerByte's, `ns1`–`ns4.serverbyt.in` (the server is 185.151.30.226). Its email (MX `mx.stackmail.com`) is 20i's StackMail. earthplatter.vercel.app redirects every page to the same page on earthplatter.com (see Commands).
 - The preview image is [assets/share.jpg](assets/share.jpg) (1200×630, JPEG for WhatsApp compatibility). It's built from `originals/home/range.png` and the logo artwork: the emblem, wordmark and tagline cut from the logo file and set side by side above the products.
 - index.html carries the business details for Google as JSON-LD (Organization and WebSite: name `EarthPlatter`, alternateName `Earth Platter`, slogan, logo `assets/earthplatter-logo-512.png`, email, both phone numbers, Ahmedabad, Gujarat). Keep it in sync with the contact page if any of these change.
 - Page titles and meta descriptions double as the preview text. Update `lastmod` in `sitemap.xml` when pages change significantly.

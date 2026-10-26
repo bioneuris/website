@@ -4,6 +4,24 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "earthplatter.vercel.app" }],
+      "destination": "https://earthplatter.com/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "bioneuris.vercel.app" }],
+      "destination": "https://earthplatter.com/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "earthplatter.vercel.app" }],
+      "destination": "https://earthplatter.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "bioneuris.vercel.app" }],
       "destination": "https://earthplatter.com/:path*",
