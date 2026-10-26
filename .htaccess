@@ -10,7 +10,7 @@ ErrorDocument 404 /404.html
 # The Git tool clones the whole repo into the website folder,
 # so hide the .git folder and the files that aren't part of the site.
 RedirectMatch 404 /\.git
-RedirectMatch 404 ^/(CLAUDE\.md|package(-lock)?\.json|vercel\.json|\.vercelignore)$
+RedirectMatch 404 /(CLAUDE\.md|package(-lock)?\.json|vercel\.json|\.vercelignore)$
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
