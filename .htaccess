@@ -62,6 +62,17 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 
+# Browsers that have visited once use only HTTPS for a year (HSTS). No includeSubDomains:
+# the mail, webmail and ftp subdomains point at StackMail/StackCP, outside this site.
+Header always set Strict-Transport-Security "max-age=31536000"
+
+# What pages may load (CSP): the site's own files, Google Fonts, the contact page's flags
+# from flagcdn.com and its form endpoint at formsubmit.co. 'unsafe-inline' because each
+# page has its own <style> and <script> blocks; blob: for the home page's scroll clips.
+# Adding an outside service (analytics, a chat widget, a font host) means adding its
+# address here and in vercel.json, or the browser will block it.
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://flagcdn.com; media-src 'self' blob:; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+
 # Vizibix's .htaccess lets the CDN keep pages for a day (s-maxage=86400), so an update
 # could take a day to show. Pages here are kept for 10 minutes; browsers always recheck.
 <FilesMatch "\.html$">

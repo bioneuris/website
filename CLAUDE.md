@@ -48,7 +48,9 @@ The code is on GitHub at https://github.com/bioneuris/website (branch `main`). [
 
 ## Links and addresses
 
-- [vercel.json](vercel.json) turns on clean URLs: pages are served at `/`, `/about`, `/products` and `/contact`, and old `.html` addresses redirect there. It also sets basic security headers (`nosniff`, a referrer policy, same-origin framing, no camera/microphone/location).
+- [vercel.json](vercel.json) turns on clean URLs: pages are served at `/`, `/about`, `/products` and `/contact`, and old `.html` addresses redirect there. It also sets security headers (`nosniff`, a referrer policy, same-origin framing, no camera/microphone/location, and a Content-Security-Policy). .htaccess sends the same ones plus HSTS (one year, without subdomains, because the mail, webmail and ftp subdomains belong to StackMail/StackCP). Vercel sends its own HSTS.
+- The Content-Security-Policy lets pages load only the site's own files, Google Fonts, flag images from flagcdn.com and the form endpoint at formsubmit.co. It allows inline `<script>` and `<style>` blocks, and `blob:` video for the home page's clips. Any new outside service (analytics, a chat widget, another font or image host, a different form service) must be added to it in both .htaccess and vercel.json, or browsers will block it.
+- [.well-known/security.txt](.well-known/security.txt) tells security researchers to write to contact@earthplatter.com. Move its `Expires` date (2027-10-01) forward before it passes, keeping it less than a year ahead.
 - Internal links use those clean, root-relative paths (`href="/products"`, `/contact?product=…`, `/products#bowls`), including the links in index.html's scroll-world config. Don't link to `*.html`.
 - 404.html can be shown at any address, so every path in it starts with `/` (`/assets/site.css`, not `assets/site.css`).
 - Adding a page means adding it to the nav in all four headers (and index.html's link script), plus `sitemap.xml` and the page's own canonical and preview tags (see below).
@@ -91,7 +93,7 @@ The engine builds everything with JavaScript, so below `#world` sits `<main clas
 - Every card has a Material row: sugarcane bagasse for plates, bowls, clamshells and containers; paper for straws and cutlery; paper with a foil coating for the foil-coated straws. Don't describe straws or cutlery as bagasse or sugarcane fibre.
 - The straws category was "Sipper Lids & Straws" (`#sippers`); it is now "Paper Straws" (`#straws`), and the filter script still accepts `#sippers`.
 - "Enquire" links go to `/contact?product=<name>`, which pre-fills the subject.
-- The contact form posts to FormSubmit (`formsubmit.co/ajax/contact@earthplatter.com`), with the subject "EarthPlatter website enquiry: …". The first submission to a new address triggers a one-time activation email to that inbox, and nothing is delivered until the link in it is clicked. Country flags load from flagcdn.com. If the email address changes, change `CONTACT_EMAIL` and the mailto links in contact.html, the mailto link in every footer, and the JSON-LD on index.html.
+- The contact form posts to FormSubmit (`formsubmit.co/ajax/contact@earthplatter.com`), with the subject "EarthPlatter website enquiry: …". The first submission to a new address triggers a one-time activation email to that inbox, and nothing is delivered until the link in it is clicked. Country flags load from flagcdn.com. If the email address changes, change `CONTACT_EMAIL` and the mailto links in contact.html, the mailto link in every footer, the JSON-LD on index.html, and `.well-known/security.txt`.
 
 ## Images
 
