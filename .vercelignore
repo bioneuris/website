@@ -13,5 +13,8 @@
 /package.json
 /package-lock.json
 
+# Apache rules for the ServerByte hosting. Vercel uses vercel.json instead.
+/.htaccess
+
 # SEO audit reports (made by the claude-seo skills)
 /*-audit

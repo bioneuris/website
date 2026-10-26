@@ -31,6 +31,8 @@ npx vercel           # preview
 npx vercel --prod    # production
 ```
 
+The site can also be hosted on ServerByte, a reseller of 20i: the panel at cp.serverbyt.in is 20i's StackCP, on Apache, and the account domain is vizibix.in. SSH is key-only, as `vizibix.in@ssh.gb.stackcp.com`. The panel's Git™ Version Control clones this repo straight into the website folder over SSH, using a read-only GitHub deploy key from the server because the repo is private. After a push to GitHub, pulling in the panel updates the live files. Because the whole repo sits in the web folder, [.htaccess](.htaccess) hides `.git` and the non-site files (add any new ones there too). Apache ignores vercel.json, so the same file repeats its rules (clean links, `.html` redirects, the 404 page, security headers): change both together. The account's `public_html` holds the live Vizibix site, so EarthPlatter goes in `public_html/earthplatter/`. Because every link starts with `/`, that folder must be served as the document root of its own subdomain or domain. The address vizibix.in/earthplatter breaks the CSS and the links.
+
 [.vercelignore](.vercelignore) keeps everything that isn't the live site out of deploys: `originals/`, `.claude/`, this file, `node_modules/` and the npm files. Add any new non-site files to it.
 
 The code is on GitHub at https://github.com/bioneuris/website (branch `main`). [.gitignore](.gitignore) keeps `originals/`, `.claude/`, `node_modules/` and `.vercel/` out of git, so the full-size source images and the Claude Code skills exist only on the local machine.

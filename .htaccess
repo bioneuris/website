@@ -1,0 +1,42 @@
+# Apache rules for the ServerByte hosting (20i StackCP).
+# They do what vercel.json does on Vercel: clean links (/about serves about.html),
+# old .html links redirect to the clean ones, the 404 page, and the security headers.
+# If you change one of the two files, change the other too.
+
+Options -MultiViews -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# The Git tool clones the whole repo into the website folder,
+# so hide the .git folder and the files that aren't part of the site.
+RedirectMatch 404 /\.git
+RedirectMatch 404 ^/(CLAUDE\.md|package(-lock)?\.json|vercel\.json|\.vercelignore)$
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# /index.html and /index go to the home page
+RewriteCond %{THE_REQUEST} \s/+index(\.html)?[\s?] [NC]
+RewriteRule ^ / [R=301,L]
+
+# /about.html goes to /about (the query string is kept, e.g. /contact?product=...)
+RewriteCond %{THE_REQUEST} \s/+([^\s?]+?)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# No trailing slash: /about/ goes to /about
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# /about serves about.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
