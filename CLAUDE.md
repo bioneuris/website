@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-The marketing site for EarthPlatter (bagasse-based compostable tableware, Ahmedabad, Gujarat). The brand was called Bioneuris until October 2026. The email address (bioneuris@gmail.com), the web address (bioneuris.vercel.app), the Vercel project, the GitHub repo and this folder still carry the old name, but no page text should say Bioneuris. Write the name as one word, "EarthPlatter". EarthPlatter is a supplier, not a manufacturer: it has no factory. Never describe it as a manufacturer or say "we make/mould" or "made in Ahmedabad", and don't mention that it is a distributor either. Use "supplier" / "supplied from Ahmedabad". It delivers across India and exports, so titles and H1s say India (and "exporter"), with Ahmedabad, Gujarat in the descriptions and page text. Four static HTML pages with no build step and no framework:
+The marketing site for EarthPlatter (bagasse-based compostable tableware, Ahmedabad, Gujarat). The brand was called Bioneuris until October 2026. The live site is **https://earthplatter.com** and the email address is **contact@earthplatter.com**. The old Vercel address (bioneuris.vercel.app), the Vercel project, the GitHub repo and this folder still carry the old name, but no page text should say Bioneuris. Write the name as one word, "EarthPlatter". EarthPlatter is a supplier, not a manufacturer: it has no factory. Never describe it as a manufacturer or say "we make/mould" or "made in Ahmedabad", and don't mention that it is a distributor either. Use "supplier" / "supplied from Ahmedabad". It delivers across India and exports, so titles and H1s say India (and "exporter"), with Ahmedabad, Gujarat in the descriptions and page text. Four static HTML pages with no build step and no framework:
 
 | Page | What it is |
 |---|---|
@@ -12,7 +12,7 @@ The marketing site for EarthPlatter (bagasse-based compostable tableware, Ahmeda
 | [about.html](about.html) | Mission, vision, process and features |
 | [products.html](products.html) | Product catalogue in plain HTML, with a category filter script |
 | [contact.html](contact.html) | Contact details and the enquiry form |
-| [404.html](404.html) | Shown by Vercel for any address that doesn't exist |
+| [404.html](404.html) | Shown for any address that doesn't exist (by .htaccess on the live site) |
 
 Shared colours, base styles, the header and the footer live in [assets/site.css](assets/site.css). Each page adds its own `<style>` block (loaded after site.css, so it wins) and an inline `<script>`. The header and footer **HTML** is still copied in about, products, contact and 404, so a nav or footer change must be made in all four. On index.html the scroll engine builds the top bar, and a small script at the bottom of the page adds the About and Contact links, names the logo link for screen readers, and labels the scene dots (their text is hidden on phones). The header logo is two images, the round emblem and the "EarthPlatter" wordmark (see Images). index.html shows them through CSS on the engine's `.sw-brand__mark` and `.sw-brand__name`.
 
@@ -24,14 +24,21 @@ Serve over HTTP with `serve`. It handles clean links (`/about`) and the 404 page
 npx serve .
 ```
 
-Deploy (linked Vercel project `bioneuris`, static, no build step):
+Deploy: commit, push to GitHub, then pull on the server (the live site, see below):
+
+```powershell
+git push origin main
+ssh vizibix.in@ssh.gb.stackcp.com "cd ~/public_html/earthplatter && git pull"
+```
+
+Vercel (linked project `bioneuris`, static, no build step) now only redirects bioneuris.vercel.app to earthplatter.com (the `redirects` rule in vercel.json, limited to that host so preview links still show the site). Redeploy it only when vercel.json changes:
 
 ```powershell
 npx vercel           # preview
 npx vercel --prod    # production
 ```
 
-The site can also be hosted on ServerByte, a reseller of 20i: the panel at cp.serverbyt.in is 20i's StackCP, on Apache, and the account domain is vizibix.in. SSH is key-only, as `vizibix.in@ssh.gb.stackcp.com`. The repo is cloned straight into `public_html/earthplatter/` on the server. The clone was made from the command line, so it doesn't appear in the panel's Git™ Version Control. It reads GitHub through a read-only deploy key (`~/.ssh/id_ed25519` on the server), because the repo is private. After a push to GitHub, update the live files with `ssh vizibix.in@ssh.gb.stackcp.com "cd ~/public_html/earthplatter && git pull"`. The site's domain is earthplatter.com (see Search and link previews). Don't serve it from a vizibix.in subdomain: `public_html/.htaccess` (Vizibix's) sends every vizibix.in subdomain to its `webstore/` storefront app. Because the whole repo sits in the web folder, [.htaccess](.htaccess) hides `.git` and the non-site files (add any new ones there too). Apache ignores vercel.json, so the same file repeats its rules (clean links, `.html` redirects, the 404 page, security headers): change both together. The account's `public_html` holds the live Vizibix site, so EarthPlatter goes in `public_html/earthplatter/`. Because every link starts with `/`, that folder must be served as the document root of its own subdomain or domain. The address vizibix.in/earthplatter breaks the CSS and the links.
+The live site is hosted on ServerByte, a reseller of 20i: the panel at cp.serverbyt.in is 20i's StackCP, on Apache, and the account domain is vizibix.in. SSH is key-only, as `vizibix.in@ssh.gb.stackcp.com`. The repo is cloned straight into `public_html/earthplatter/` on the server. The clone was made from the command line, so it doesn't appear in the panel's Git™ Version Control. It reads GitHub through a read-only deploy key (`~/.ssh/id_ed25519` on the server), because the repo is private. After a push to GitHub, update the live files with `ssh vizibix.in@ssh.gb.stackcp.com "cd ~/public_html/earthplatter && git pull"`. The site's domain is earthplatter.com (see Search and link previews). Don't serve it from a vizibix.in subdomain: `public_html/.htaccess` (Vizibix's) sends every vizibix.in subdomain to its `webstore/` storefront app. Because the whole repo sits in the web folder, [.htaccess](.htaccess) hides `.git` and the non-site files (add any new ones there too). Apache ignores vercel.json, so the same file repeats its rules (clean links, `.html` redirects, the 404 page, security headers): change both together. It also sends www and http:// to https://earthplatter.com. StackCDN sits in front of the server and ends HTTPS, so Apache sees every request as plain HTTP: the https check also reads `X-Forwarded-Proto` (without it, HTTPS visitors would loop), and every redirect names `https://` itself. Vizibix's `public_html/.htaccess` applies here too, because it's in a parent folder: .htaccess removes its duplicate security headers and replaces its one-day CDN cache for pages (`s-maxage=86400`) with 10 minutes, so an update shows within about 10 minutes of the `git pull`. The server's copy of .htaccess once had Windows line endings, which made `git pull` refuse to run. If that happens again, check `git diff --ignore-cr-at-eol` is empty, then run `git checkout -- .htaccess` on the server before pulling. The account's `public_html` holds the live Vizibix site, so EarthPlatter goes in `public_html/earthplatter/`. Because every link starts with `/`, that folder must be served as the document root of its own subdomain or domain. The address vizibix.in/earthplatter breaks the CSS and the links.
 
 [.vercelignore](.vercelignore) keeps everything that isn't the live site out of deploys: `originals/`, `.claude/`, this file, `node_modules/` and the npm files. Add any new non-site files to it.
 
@@ -48,8 +55,8 @@ The code is on GitHub at https://github.com/bioneuris/website (branch `main`). [
 
 ## Search and link previews
 
-- Every page's `<head>` has a canonical link and Open Graph and Twitter tags pointing at **https://bioneuris.vercel.app**. The same address appears in `robots.txt`, `sitemap.xml` and the business details on index.html. If a custom domain is added, replace that address everywhere with a find-and-replace.
-- **earthplatter.com** was registered at GoDaddy on 2026-10-26 and added to the ServerByte hosting, with document root `public_html/earthplatter`. To go live, its nameservers at GoDaddy must be ServerByte's, `ns1`–`ns4.serverbyt.in` (the server is 185.151.30.226). Once it's live, replace bioneuris.vercel.app everywhere with https://earthplatter.com, and add a redirect in vercel.json from the old host to the new one.
+- Every page's `<head>` has a canonical link and Open Graph and Twitter tags pointing at **https://earthplatter.com** (no www). The same address appears in `robots.txt`, `sitemap.xml` and the business details on index.html. If the address ever changes, replace it everywhere with a find-and-replace.
+- **earthplatter.com** was registered at GoDaddy on 2026-10-26 and went live the same day on the ServerByte hosting, with document root `public_html/earthplatter`. Its nameservers at GoDaddy are ServerByte's, `ns1`–`ns4.serverbyt.in` (the server is 185.151.30.226). Its email (MX `mx.stackmail.com`) is 20i's StackMail. The old address bioneuris.vercel.app redirects every page to the same page on earthplatter.com.
 - The preview image is [assets/share.jpg](assets/share.jpg) (1200×630, JPEG for WhatsApp compatibility). It's built from `originals/home/range.png` and the logo artwork: the emblem, wordmark and tagline cut from the logo file and set side by side above the products.
 - index.html carries the business details for Google as JSON-LD (Organization and WebSite: name `EarthPlatter`, alternateName `Earth Platter`, slogan, logo `assets/earthplatter-logo-512.png`, email, both phone numbers, Ahmedabad, Gujarat). Keep it in sync with the contact page if any of these change.
 - Page titles and meta descriptions double as the preview text. Update `lastmod` in `sitemap.xml` when pages change significantly.
@@ -83,7 +90,7 @@ The engine builds everything with JavaScript, so below `#world` sits `<main clas
 - Every card has a Material row: sugarcane bagasse for plates, bowls, clamshells and containers; paper for straws and cutlery; paper with a foil coating for the foil-coated straws. Don't describe straws or cutlery as bagasse or sugarcane fibre.
 - The straws category was "Sipper Lids & Straws" (`#sippers`); it is now "Paper Straws" (`#straws`), and the filter script still accepts `#sippers`.
 - "Enquire" links go to `/contact?product=<name>`, which pre-fills the subject.
-- The contact form posts to FormSubmit (`formsubmit.co/ajax/bioneuris@gmail.com`), with the subject "EarthPlatter website enquiry: …". The first submission triggers a one-time activation email to that inbox. Country flags load from flagcdn.com. If a branded email address is set up, change `CONTACT_EMAIL` and the mailto links in contact.html, the mailto link in every footer, and the JSON-LD on index.html.
+- The contact form posts to FormSubmit (`formsubmit.co/ajax/contact@earthplatter.com`), with the subject "EarthPlatter website enquiry: …". The first submission to a new address triggers a one-time activation email to that inbox, and nothing is delivered until the link in it is clicked. Country flags load from flagcdn.com. If the email address changes, change `CONTACT_EMAIL` and the mailto links in contact.html, the mailto link in every footer, and the JSON-LD on index.html.
 
 ## Images
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bioneuris.vercel.app/sitemap.xml
+Sitemap: https://earthplatter.com/sitemap.xml

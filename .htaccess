@@ -2,6 +2,7 @@
 # They do what vercel.json does on Vercel: clean links (/about serves about.html),
 # old .html links redirect to the clean ones, the 404 page, and the security headers.
 # If you change one of the two files, change the other too.
+# Vizibix's public_html/.htaccess (one folder up) also applies here; see the notes below.
 
 Options -MultiViews -Indexes
 DirectoryIndex index.html
@@ -16,17 +17,30 @@ RedirectMatch 404 /(CLAUDE\.md|package(-lock)?\.json|vercel\.json|\.vercelignore
 RewriteEngine On
 RewriteBase /
 
+# One address for every page: https://earthplatter.com (no www).
+# StackCDN ends HTTPS and passes requests to Apache over plain HTTP, so %{HTTPS} is
+# "off" even for secure visitors: also check X-Forwarded-Proto, or HTTPS would loop.
+RewriteCond %{HTTP_HOST} ^www\.earthplatter\.com$ [NC]
+RewriteRule ^ https://earthplatter.com%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^earthplatter\.com$ [NC]
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteRule ^ https://earthplatter.com%{REQUEST_URI} [R=301,L]
+
+# The redirects below name https themselves, for the same reason
+# (a bare "/about" target would make Apache send visitors to http://).
+
 # /index.html and /index go to the home page
 RewriteCond %{THE_REQUEST} \s/+index(\.html)?[\s?] [NC]
-RewriteRule ^ / [R=301,L]
+RewriteRule ^ https://%{HTTP_HOST}/ [R=301,L]
 
 # /about.html goes to /about (the query string is kept, e.g. /contact?product=...)
 RewriteCond %{THE_REQUEST} \s/+([^\s?]+?)\.html[\s?] [NC]
-RewriteRule ^ /%1 [R=301,L]
+RewriteRule ^ https://%{HTTP_HOST}/%1 [R=301,L]
 
 # No trailing slash: /about/ goes to /about
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.+)/$ /$1 [R=301,L]
+RewriteRule ^(.+)/$ https://%{HTTP_HOST}/$1 [R=301,L]
 
 # /about serves about.html
 RewriteCond %{REQUEST_FILENAME} !-f
@@ -35,8 +49,19 @@ RewriteRule ^(.+)$ $1.html [L]
 </IfModule>
 
 <IfModule mod_headers.c>
+# Vizibix's .htaccess sets some of these too, so drop its copies first:
+# without this every response carried each header twice.
+Header unset X-Content-Type-Options
+Header unset X-Frame-Options
+Header unset Referrer-Policy
 Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+# Vizibix's .htaccess lets the CDN keep pages for a day (s-maxage=86400), so an update
+# could take a day to show. Pages here are kept for 10 minutes; browsers always recheck.
+<FilesMatch "\.html$">
+Header set Cache-Control "public, max-age=0, s-maxage=600"
+</FilesMatch>
 </IfModule>
