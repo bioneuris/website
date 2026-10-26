@@ -67,11 +67,12 @@ Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 Header always set Strict-Transport-Security "max-age=31536000"
 
 # What pages may load (CSP): the site's own files, Google Fonts, the contact page's flags
-# from flagcdn.com and its form endpoint at formsubmit.co. 'unsafe-inline' because each
-# page has its own <style> and <script> blocks; blob: for the home page's scroll clips.
-# Adding an outside service (analytics, a chat widget, a font host) means adding its
+# from flagcdn.com, its form endpoint at formsubmit.co, and Google Analytics (Google's list
+# for GA4 without Google Signals; turning Signals on needs more Google addresses).
+# 'unsafe-inline' because each page has its own <style> and <script> blocks; blob: for the
+# home page's scroll clips. Adding an outside service (a chat widget, a font host) means adding its
 # address here and in vercel.json, or the browser will block it.
-Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://flagcdn.com; media-src 'self' blob:; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://flagcdn.com https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self' blob:; connect-src 'self' https://formsubmit.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
 
 # Vizibix's .htaccess lets the CDN keep pages for a day (s-maxage=86400), so an update
 # could take a day to show. Pages here are kept for 10 minutes; browsers always recheck.

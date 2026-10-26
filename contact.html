@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- Google Analytics 4: see assets/analytics.js -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5B1P791977"></script>
+  <script src="/assets/analytics.js"></script>
   <title>Contact EarthPlatter | Bagasse Tableware Quote, India &amp; Export</title>
   <meta name="description" content="Get a quote for bagasse plates, bowls, clamshells and containers from EarthPlatter, Ahmedabad. Bulk orders and samples across India and for export." />
   <link rel="canonical" href="https://earthplatter.com/contact" />
@@ -316,6 +319,7 @@
         const data = await res.json().catch(() => ({}));
         if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'HTTP ' + res.status);
         form.reset();
+        window.gtag?.('event', 'generate_lead', { lead_source: 'contact form' });
         setStatus('ok', 'Thank you! Your message has been sent. We’ll get back to you soon.');
       } catch (err) {
         console.error('Contact form failed:', err);

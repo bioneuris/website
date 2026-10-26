@@ -49,7 +49,7 @@ The code is on GitHub at https://github.com/bioneuris/website (branch `main`). [
 ## Links and addresses
 
 - [vercel.json](vercel.json) turns on clean URLs: pages are served at `/`, `/about`, `/products` and `/contact`, and old `.html` addresses redirect there. It also sets security headers (`nosniff`, a referrer policy, same-origin framing, no camera/microphone/location, and a Content-Security-Policy). .htaccess sends the same ones plus HSTS (one year, without subdomains, because the mail, webmail and ftp subdomains belong to StackMail/StackCP). Vercel sends its own HSTS.
-- The Content-Security-Policy lets pages load only the site's own files, Google Fonts, flag images from flagcdn.com and the form endpoint at formsubmit.co. It allows inline `<script>` and `<style>` blocks, and `blob:` video for the home page's clips. Any new outside service (analytics, a chat widget, another font or image host, a different form service) must be added to it in both .htaccess and vercel.json, or browsers will block it.
+- The Content-Security-Policy lets pages load only the site's own files, Google Fonts, flag images from flagcdn.com, the form endpoint at formsubmit.co and Google Analytics (`*.googletagmanager.com`, `*.google-analytics.com`, `*.analytics.google.com`: Google's list for GA4 without Google Signals; turning Signals on in GA needs more Google addresses). It allows inline `<script>` and `<style>` blocks, and `blob:` video for the home page's clips. Any new outside service (analytics, a chat widget, another font or image host, a different form service) must be added to it in both .htaccess and vercel.json, or browsers will block it.
 - [.well-known/security.txt](.well-known/security.txt) tells security researchers to write to contact@earthplatter.com. Move its `Expires` date (2027-10-01) forward before it passes, keeping it less than a year ahead.
 - Internal links use those clean, root-relative paths (`href="/products"`, `/contact?product=…`, `/products#bowls`), including the links in index.html's scroll-world config. Don't link to `*.html`.
 - 404.html can be shown at any address, so every path in it starts with `/` (`/assets/site.css`, not `assets/site.css`).
@@ -86,6 +86,12 @@ The header logo shrinks in steps so it fits on one line with the nav: emblem 40p
 index.html calls `mountScrollWorld()` from [scrub-engine.js](scrub-engine.js), an unmodified copy of `.claude/skills/scroll-world/references/scrub-engine.js`. It passes one entry per scene: copy, tags, a `still` (poster image) and an optional `clip` (a scroll-scrubbed video). No clips exist yet: no section sets `clip` and every entry in `connectors` is `null`, so the page fades between the still images. The clips are rendered with the scroll-world skill, which needs the Higgsfield and Monid CLIs, ffmpeg, and paid credits.
 
 The engine builds everything with JavaScript, so below `#world` sits `<main class="bn-home">`: the page's H1, a summary, links to each product category, the six steps and a footer, in plain HTML. It is what search engines, AI crawlers and visitors without JavaScript read, and it slides up over the last scene at the end of the journey (z-index 45: above the scene layers, below the top bar). Keep its text in step with the scene copy and the product range.
+
+## Analytics
+
+- Google Analytics 4, property "EarthPlatter", measurement ID `G-5B1P791977`. All five pages load Google's `gtag.js` and then [assets/analytics.js](assets/analytics.js), just after the viewport tag in `<head>`. A new page needs the same two lines.
+- analytics.js only sends data when the address is earthplatter.com, so `npx serve` and Vercel previews aren't counted. It sends `phone_click` and `email_click` for `tel:` and `mailto:` links. contact.html sends `generate_lead` when FormSubmit accepts an enquiry; mark it as a key event in GA (Admin → Events).
+- Which product an enquiry came from shows as the page address `/contact?product=…` in GA's page reports.
 
 ## Products and contact
 
