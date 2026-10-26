@@ -35,6 +35,9 @@ RewriteCond %{THE_REQUEST} \s/+index(\.html)?[\s?] [NC]
 RewriteRule ^ https://%{HTTP_HOST}/ [R=301,L]
 
 # /about.html goes to /about (the query string is kept, e.g. /contact?product=...)
+# Google's Search Console verification file (google<code>.html) is left alone:
+# Google must find it at its exact .html address.
+RewriteCond %{REQUEST_URI} !^/google[0-9a-f]+\.html$ [NC]
 RewriteCond %{THE_REQUEST} \s/+([^\s?]+?)\.html[\s?] [NC]
 RewriteRule ^ https://%{HTTP_HOST}/%1 [R=301,L]
 
