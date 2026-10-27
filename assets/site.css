@@ -1,4 +1,4 @@
-/* Shared styles for about.html, products.html, contact.html and 404.html:
+/* Shared styles for about.html, products.html, contact.html, privacy.html and 404.html:
    colours, base elements, the header and the footer.
    Each page's own <style> block loads after this file, so page rules win over these.
    index.html doesn't use this file: the scroll engine brings its own styles. */

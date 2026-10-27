@@ -14,8 +14,9 @@ The marketing site for EarthPlatter (bagasse-based compostable tableware, Ahmeda
 | [contact.html](contact.html) | Contact details and the enquiry form |
 | [404.html](404.html) | Shown for any address that doesn't exist (by .htaccess on the live site) |
 | [card.html](card.html) | Digital visiting card at `/card`: one phone-sized card with Call, WhatsApp, Email, Save contact and Share, and a QR code (see Digital visiting card) |
+| [privacy.html](privacy.html) | Privacy policy at `/privacy`: what the contact form collects, FormSubmit, Google Analytics and the other outside services (see Privacy policy) |
 
-Shared colours, base styles, the header and the footer live in [assets/site.css](assets/site.css). Each page adds its own `<style>` block (loaded after site.css, so it wins) and an inline `<script>`. The header and footer **HTML** is still copied in about, products, contact and 404, so a nav or footer change must be made in all four. On index.html the scroll engine builds the top bar, and a small script at the bottom of the page adds the About and Contact links, names the logo link for screen readers, and labels the scene dots (their text is hidden on phones). The header logo is two images, the round emblem and the "EarthPlatter" wordmark (see Images). index.html shows them through CSS on the engine's `.sw-brand__mark` and `.sw-brand__name`.
+Shared colours, base styles, the header and the footer live in [assets/site.css](assets/site.css). Each page adds its own `<style>` block (loaded after site.css, so it wins) and an inline `<script>`. The header and footer **HTML** is still copied in about, products, contact, privacy and 404, so a nav or footer change must be made in all five. Every footer links to `/privacy` (except on the privacy page itself), including index.html's and card.html's own footers. On index.html the scroll engine builds the top bar, and a small script at the bottom of the page adds the About and Contact links, names the logo link for screen readers, and labels the scene dots (their text is hidden on phones). The header logo is two images, the round emblem and the "EarthPlatter" wordmark (see Images). index.html shows them through CSS on the engine's `.sw-brand__mark` and `.sw-brand__name`.
 
 ## Commands
 
@@ -50,11 +51,11 @@ The code is on GitHub at https://github.com/bioneuris/website (branch `main`). [
 ## Links and addresses
 
 - [vercel.json](vercel.json) turns on clean URLs: pages are served at `/`, `/about`, `/products` and `/contact`, and old `.html` addresses redirect there. It also sets security headers (`nosniff`, a referrer policy, same-origin framing, no camera/microphone/location, and a Content-Security-Policy). .htaccess sends the same ones plus HSTS (one year, without subdomains, because the mail, webmail and ftp subdomains belong to StackMail/StackCP). Vercel sends its own HSTS.
-- The Content-Security-Policy lets pages load only the site's own files, Google Fonts, flag images from flagcdn.com, the form endpoint at formsubmit.co and Google Analytics (`*.googletagmanager.com`, `*.google-analytics.com`, `*.analytics.google.com`: Google's list for GA4 without Google Signals; turning Signals on in GA needs more Google addresses). It allows inline `<script>` and `<style>` blocks, and `blob:` video for the home page's clips. Any new outside service (analytics, a chat widget, another font or image host, a different form service) must be added to it in both .htaccess and vercel.json, or browsers will block it.
+- The Content-Security-Policy lets pages load only the site's own files, Google Fonts, flag images from flagcdn.com, the form endpoint at formsubmit.co and Google Analytics (`*.googletagmanager.com`, `*.google-analytics.com`, `*.analytics.google.com`: Google's list for GA4 without Google Signals; turning Signals on in GA needs more Google addresses). It allows inline `<script>` and `<style>` blocks, and `blob:` video for the home page's clips. Any new outside service (analytics, a chat widget, another font or image host, a different form service) must be added to it in both .htaccess and vercel.json, or browsers will block it. Name it in privacy.html too.
 - [.well-known/security.txt](.well-known/security.txt) tells security researchers to write to contact@earthplatter.com. Move its `Expires` date (2027-10-01) forward before it passes, keeping it less than a year ahead.
 - Internal links use those clean, root-relative paths (`href="/products"`, `/contact?product=…`, `/products#bowls`), including the links in index.html's scroll-world config. Don't link to `*.html`.
 - 404.html can be shown at any address, so every path in it starts with `/` (`/assets/site.css`, not `assets/site.css`).
-- Adding a page means adding it to the nav in all four headers (and index.html's link script), plus `sitemap.xml` and the page's own canonical and preview tags (see below). The one exception is card.html, which is left out of the nav and the sitemap on purpose.
+- Adding a page means adding it to the nav in all five headers (and index.html's link script), plus `sitemap.xml` and the page's own canonical and preview tags (see below). The exceptions are card.html, which is left out of the nav and the sitemap on purpose, and privacy.html, which is linked from the footers and the contact form instead of the nav (it is in the sitemap).
 
 ## Search and link previews
 
@@ -90,7 +91,7 @@ The engine builds everything with JavaScript, so below `#world` sits `<main clas
 
 ## Analytics
 
-- Google Analytics 4, property "EarthPlatter", measurement ID `G-5B1P791977`. All five pages load Google's `gtag.js` and then [assets/analytics.js](assets/analytics.js), just after the viewport tag in `<head>`. A new page needs the same two lines.
+- Google Analytics 4, property "EarthPlatter", measurement ID `G-5B1P791977`. Every page loads Google's `gtag.js` and then [assets/analytics.js](assets/analytics.js), just after the viewport tag in `<head>`. A new page needs the same two lines.
 - analytics.js only sends data when the address is earthplatter.com, so `npx serve` and Vercel previews aren't counted. It sends `phone_click`, `email_click`, `whatsapp_click` and `save_contact` for `tel:`, `mailto:`, `https://wa.me/` and `.vcf` links. contact.html sends `generate_lead` when FormSubmit accepts an enquiry; mark it as a key event in GA (Admin → Events). card.html sends `share` when its Share button is used.
 - Which product an enquiry came from shows as the page address `/contact?product=…` in GA's page reports.
 
@@ -101,6 +102,13 @@ The engine builds everything with JavaScript, so below `#world` sits `<main clas
 - The straws category was "Sipper Lids & Straws" (`#sippers`); it is now "Paper Straws" (`#straws`), and the filter script still accepts `#sippers`.
 - "Enquire" links go to `/contact?product=<name>`, which pre-fills the subject.
 - The contact form posts to FormSubmit (`formsubmit.co/ajax/contact@earthplatter.com`), with the subject "EarthPlatter website enquiry: …". The first submission to a new address triggers a one-time activation email to that inbox, and nothing is delivered until the link in it is clicked. Country flags load from flagcdn.com. If the email address changes, change `CONTACT_EMAIL` and the mailto links in contact.html, the mailto link in every footer, the JSON-LD on index.html, card.html, `assets/earthplatter.vcf`, and `.well-known/security.txt`. Phone numbers appear in contact.html, index.html (links, footer and JSON-LD), card.html (call and WhatsApp links) and `assets/earthplatter.vcf`.
+
+## Privacy policy
+
+- [privacy.html](privacy.html), at https://earthplatter.com/privacy, says in plain words what the site collects and who handles it: the contact form's fields; FormSubmit, which emails enquiries to us and can keep a copy (its API lets the account owner download past submissions); Google Analytics 4, its events and its cookies (`_ga`, `_ga_5B1P791977`); the web host's logs, Google Fonts and flagcdn.com; WhatsApp; and the visitor's rights under India's DPDP Act, 2023. A short note above the contact form's send button links to it.
+- It names the business as "EarthPlatter, Ahmedabad, Gujarat, India". When the registered business name and street address are known, add them to its "Who we are" section.
+- Keep it true to the site. Change it, and its "Last updated" date (`<time>` near the top) and `lastmod` in `sitemap.xml`, when a form field is added or removed, analytics.js gains an event, the measurement ID changes, a new outside service is added (see the Content-Security-Policy above), or the form moves away from FormSubmit.
+- Analytics runs without asking visitors first; there is no cookie banner.
 
 ## Digital visiting card
 

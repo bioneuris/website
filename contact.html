@@ -82,6 +82,7 @@
     .cc-row .code { color: var(--ink-soft); }
     .cc-empty { padding: 12px; font-size: 14px; color: var(--ink-soft); }
 
+    .form-note { margin: 4px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--ink-soft); }
     .submit-row { grid-column: 1 / -1; margin-top: 14px; }
     .submit { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 44px; border: none; border-radius: 999px; background: var(--green); color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 6px 16px -8px rgba(47, 100, 64, .6); transition: transform .2s, background .2s, box-shadow .2s; }
     .submit:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 12px 24px -10px rgba(47, 100, 64, .6); }
@@ -166,6 +167,7 @@
             <input class="field" name="phone" type="tel" autocomplete="tel-national" aria-label="Phone number (required)" placeholder="Phone Number*" required />
           </div>
           <textarea class="field full" name="message" rows="6" aria-label="Your requirements (required)" placeholder="Tell Us About Your Requirements*" required></textarea>
+          <p class="form-note full">We use these details only to reply to your enquiry. FormSubmit delivers them to our inbox. See our <a href="/privacy">privacy policy</a>.</p>
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
           <div class="submit-row">
             <button type="submit" class="submit" id="submit">
@@ -183,7 +185,7 @@
   <footer>
     <div class="wrap">
       <span>© EarthPlatter · Ahmedabad, Gujarat, India</span>
-      <span><a href="/">Our journey</a> · <a href="/about">About</a> · <a href="/products">Products</a> · <a href="mailto:contact@earthplatter.com">contact@earthplatter.com</a></span>
+      <span><a href="/">Our journey</a> · <a href="/about">About</a> · <a href="/products">Products</a> · <a href="/privacy">Privacy</a> · <a href="mailto:contact@earthplatter.com">contact@earthplatter.com</a></span>
     </div>
   </footer>
 
