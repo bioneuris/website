@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-The marketing site for EarthPlatter (bagasse-based compostable tableware, Ahmedabad, Gujarat). The brand was called Bioneuris until October 2026. The live site is **https://earthplatter.com** and the email address is **contact@earthplatter.com**. The old Vercel address (bioneuris.vercel.app), the Vercel project, the GitHub repo and this folder still carry the old name, but no page text should say Bioneuris. Write the name as one word, "EarthPlatter". EarthPlatter is a supplier, not a manufacturer: it has no factory. Never describe it as a manufacturer or say "we make/mould" or "made in Ahmedabad", and don't mention that it is a distributor either. Use "supplier" / "supplied from Ahmedabad". It delivers across India and exports, so titles and H1s say India (and "exporter"), with Ahmedabad, Gujarat in the descriptions and page text. Four static HTML pages with no build step and no framework:
+The marketing site for EarthPlatter (bagasse-based compostable tableware, Ahmedabad, Gujarat). The brand was called Bioneuris until October 2026. The live site is **https://earthplatter.com** and the email address is **contact@earthplatter.com**. The old Vercel address (bioneuris.vercel.app), the Vercel project, the GitHub repo and this folder still carry the old name, but no page text should say Bioneuris. Write the name as one word, "EarthPlatter". EarthPlatter is a supplier, not a manufacturer: it has no factory. Never describe it as a manufacturer or say "we make/mould" or "made in Ahmedabad", and don't mention that it is a distributor either. Use "supplier" / "supplied from Ahmedabad". It delivers across India and exports, so titles and H1s say India (and "exporter"), with Ahmedabad, Gujarat in the descriptions and page text. Static HTML pages with no build step and no framework:
 
 | Page | What it is |
 |---|---|
@@ -13,6 +13,7 @@ The marketing site for EarthPlatter (bagasse-based compostable tableware, Ahmeda
 | [products.html](products.html) | Product catalogue in plain HTML, with a category filter script |
 | [contact.html](contact.html) | Contact details and the enquiry form |
 | [404.html](404.html) | Shown for any address that doesn't exist (by .htaccess on the live site) |
+| [card.html](card.html) | Digital visiting card at `/card`: one phone-sized card with Call, WhatsApp, Email, Save contact and Share, and a QR code (see Digital visiting card) |
 
 Shared colours, base styles, the header and the footer live in [assets/site.css](assets/site.css). Each page adds its own `<style>` block (loaded after site.css, so it wins) and an inline `<script>`. The header and footer **HTML** is still copied in about, products, contact and 404, so a nav or footer change must be made in all four. On index.html the scroll engine builds the top bar, and a small script at the bottom of the page adds the About and Contact links, names the logo link for screen readers, and labels the scene dots (their text is hidden on phones). The header logo is two images, the round emblem and the "EarthPlatter" wordmark (see Images). index.html shows them through CSS on the engine's `.sw-brand__mark` and `.sw-brand__name`.
 
@@ -53,7 +54,7 @@ The code is on GitHub at https://github.com/bioneuris/website (branch `main`). [
 - [.well-known/security.txt](.well-known/security.txt) tells security researchers to write to contact@earthplatter.com. Move its `Expires` date (2027-10-01) forward before it passes, keeping it less than a year ahead.
 - Internal links use those clean, root-relative paths (`href="/products"`, `/contact?product=…`, `/products#bowls`), including the links in index.html's scroll-world config. Don't link to `*.html`.
 - 404.html can be shown at any address, so every path in it starts with `/` (`/assets/site.css`, not `assets/site.css`).
-- Adding a page means adding it to the nav in all four headers (and index.html's link script), plus `sitemap.xml` and the page's own canonical and preview tags (see below).
+- Adding a page means adding it to the nav in all four headers (and index.html's link script), plus `sitemap.xml` and the page's own canonical and preview tags (see below). The one exception is card.html, which is left out of the nav and the sitemap on purpose.
 
 ## Search and link previews
 
@@ -90,7 +91,7 @@ The engine builds everything with JavaScript, so below `#world` sits `<main clas
 ## Analytics
 
 - Google Analytics 4, property "EarthPlatter", measurement ID `G-5B1P791977`. All five pages load Google's `gtag.js` and then [assets/analytics.js](assets/analytics.js), just after the viewport tag in `<head>`. A new page needs the same two lines.
-- analytics.js only sends data when the address is earthplatter.com, so `npx serve` and Vercel previews aren't counted. It sends `phone_click` and `email_click` for `tel:` and `mailto:` links. contact.html sends `generate_lead` when FormSubmit accepts an enquiry; mark it as a key event in GA (Admin → Events).
+- analytics.js only sends data when the address is earthplatter.com, so `npx serve` and Vercel previews aren't counted. It sends `phone_click`, `email_click`, `whatsapp_click` and `save_contact` for `tel:`, `mailto:`, `https://wa.me/` and `.vcf` links. contact.html sends `generate_lead` when FormSubmit accepts an enquiry; mark it as a key event in GA (Admin → Events). card.html sends `share` when its Share button is used.
 - Which product an enquiry came from shows as the page address `/contact?product=…` in GA's page reports.
 
 ## Products and contact
@@ -99,7 +100,15 @@ The engine builds everything with JavaScript, so below `#world` sits `<main clas
 - Every card has a Material row: sugarcane bagasse for plates, bowls, clamshells and containers; paper for straws and cutlery; paper with a foil coating for the foil-coated straws. Don't describe straws or cutlery as bagasse or sugarcane fibre.
 - The straws category was "Sipper Lids & Straws" (`#sippers`); it is now "Paper Straws" (`#straws`), and the filter script still accepts `#sippers`.
 - "Enquire" links go to `/contact?product=<name>`, which pre-fills the subject.
-- The contact form posts to FormSubmit (`formsubmit.co/ajax/contact@earthplatter.com`), with the subject "EarthPlatter website enquiry: …". The first submission to a new address triggers a one-time activation email to that inbox, and nothing is delivered until the link in it is clicked. Country flags load from flagcdn.com. If the email address changes, change `CONTACT_EMAIL` and the mailto links in contact.html, the mailto link in every footer, the JSON-LD on index.html, and `.well-known/security.txt`.
+- The contact form posts to FormSubmit (`formsubmit.co/ajax/contact@earthplatter.com`), with the subject "EarthPlatter website enquiry: …". The first submission to a new address triggers a one-time activation email to that inbox, and nothing is delivered until the link in it is clicked. Country flags load from flagcdn.com. If the email address changes, change `CONTACT_EMAIL` and the mailto links in contact.html, the mailto link in every footer, the JSON-LD on index.html, card.html, `assets/earthplatter.vcf`, and `.well-known/security.txt`. Phone numbers appear in contact.html, index.html (links, footer and JSON-LD), card.html (call and WhatsApp links) and `assets/earthplatter.vcf`.
+
+## Digital visiting card
+
+- [card.html](card.html), at https://earthplatter.com/card, is a standalone business card for phones: no site header or footer, and `noindex` so it doesn't compete with the contact page in search. It has no nav link; it's shared by link, by its QR code, or from the Share button (the phone's share sheet, or copy the link on desktops).
+- Both numbers are on WhatsApp. The WhatsApp links are `https://wa.me/91…` with a pre-filled hello message.
+- "Save contact" opens [assets/earthplatter.vcf](assets/earthplatter.vcf), a vCard 3.0 file with both numbers, the email, website, Ahmedabad and the emblem as the contact photo. .htaccess serves `.vcf` as `text/vcard`, which makes iPhones open it straight into Contacts. The file is generated with the logo embedded as base64 and its long lines folded, so regenerate it with a script rather than editing it by hand.
+- The QR code ([assets/card-qr.svg](assets/card-qr.svg), dark green on transparent, no quiet zone because the page draws a white box around it) opens https://earthplatter.com/card. Print copies with the standard white border are in `originals/print/card-qr.svg` and `card-qr.png`, for the printed visiting card. If the card's address ever changes, regenerate all three.
+- The card shows the emblem at 104px from `assets/earthplatter-emblem-240.webp` (the 128px header emblem is soft at that size on sharp screens).
 
 ## Images
 

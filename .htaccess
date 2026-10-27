@@ -8,6 +8,10 @@ Options -MultiViews -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
+# The digital card's "Save contact" file: with this type, phones offer to add it to Contacts
+AddType text/vcard .vcf
+AddCharset utf-8 .vcf
+
 # The Git tool clones the whole repo into the website folder,
 # so hide the .git folder and the files that aren't part of the site.
 RedirectMatch 404 /\.git

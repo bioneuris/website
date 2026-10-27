@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- Google Analytics 4: see assets/analytics.js -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5B1P791977"></script>
+  <script src="/assets/analytics.js"></script>
+  <title>EarthPlatter – Digital Visiting Card | Bagasse Tableware, India</title>
+  <meta name="description" content="Call, WhatsApp or email EarthPlatter, supplier and exporter of compostable bagasse tableware from Ahmedabad, Gujarat. Save our contact in one tap." />
+  <!-- The card repeats the contact page, so it stays out of search results and the sitemap -->
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://earthplatter.com/card" />
+  <!-- link previews (WhatsApp, LinkedIn, Facebook, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="EarthPlatter" />
+  <meta property="og:title" content="EarthPlatter – Digital Visiting Card" />
+  <meta property="og:description" content="Call, WhatsApp or email EarthPlatter, supplier and exporter of compostable bagasse tableware from Ahmedabad, Gujarat. Save our contact in one tap." />
+  <meta property="og:url" content="https://earthplatter.com/card" />
+  <meta property="og:image" content="https://earthplatter.com/assets/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="EarthPlatter logo above bagasse plates, bowls, a clamshell, containers, a cup and cutlery" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#275324" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="/assets/site.css" rel="stylesheet" />
+  <!-- shared colours and base styles: assets/site.css (this page has no site header or footer) -->
+  <style>
+    :root {
+      --deep: #275324;    /* logo dark green */
+      --brown: #866037;   /* logo brown */
+      --wa: #168a45;      /* WhatsApp green, darkened for contrast on the tint */
+      --wa-tint: #e2f5e8;
+    }
+    body { min-height: 100vh; min-height: 100dvh; display: flex; justify-content: center; align-items: flex-start; }
+    a, button { touch-action: manipulation; }
+    svg { display: block; }
+
+    /* the card: full screen on phones, a floating card on wider screens */
+    .vc { width: 100%; max-width: 440px; background: var(--surface); display: flex; flex-direction: column; }
+    @media (min-width: 520px) {
+      body { padding: 48px 24px 64px; background: radial-gradient(90% 60% at 50% 0%, var(--green-tint), transparent 70%), var(--bg); }
+      .vc { border: 1px solid var(--line); border-radius: 28px; overflow: hidden; box-shadow: 0 32px 64px -40px rgba(39, 83, 36, .45); }
+    }
+
+    /* green band with the emblem sitting on its edge */
+    .vc-band { position: relative; height: calc(128px + env(safe-area-inset-top)); overflow: hidden;
+      background: radial-gradient(120% 140% at 100% 0%, #3b7a4a 0, transparent 60%), radial-gradient(80% 120% at 0% 100%, rgba(134, 96, 55, .45) 0, transparent 65%), var(--deep); }
+    .vc-band svg { position: absolute; right: -14px; bottom: -22px; width: 190px; height: auto; }
+    .vc-emblem { position: relative; width: 124px; height: 124px; margin: -62px auto 0; padding: 10px; border-radius: 50%; background: #fff;
+      box-shadow: 0 0 0 6px var(--surface), 0 14px 28px -14px rgba(39, 83, 36, .55); }
+
+    .vc-body { padding: 18px 24px 8px; }
+    .vc-id { text-align: center; }
+    .vc-id h1 { display: flex; justify-content: center; margin: 2px 0 10px; }
+    .vc-id h1 img { width: auto; height: 32px; }
+    .vc-tag { margin: 0 0 8px; font-size: 16px; color: var(--ink-soft); }
+    .vc-role { margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--brown); }
+
+    /* four quick actions */
+    .vc-quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; list-style: none; margin: 26px 0 0; padding: 0; }
+    .vc-quick a { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px 0; text-decoration: none; color: var(--ink); font-size: 13.5px; font-weight: 600; }
+    .vc-quick .ic { width: 56px; height: 56px; border-radius: 18px; transition: transform .2s, background .2s; }
+    .vc-quick a:hover .ic { transform: translateY(-2px); }
+    .vc-quick a:active .ic { transform: scale(.95); }
+
+    .ic { display: flex; flex: none; align-items: center; justify-content: center; background: var(--green-tint); color: var(--green-dark); }
+    .ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ic.wa { background: var(--wa-tint); color: var(--wa); }
+    .ic.wa svg { fill: currentColor; stroke: none; }
+
+    /* save + share */
+    .vc-cta { display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; margin-top: 24px; }
+    .btn { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; font-size: 15.5px; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .2s, background .2s; }
+    .btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: scale(.98); }
+    .btn-primary { background: var(--green); color: #fff; box-shadow: 0 12px 22px -14px rgba(47, 100, 64, .8); }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-soft { background: var(--green-tint); color: var(--green-dark); }
+    .vc-status { min-height: 20px; margin: 10px 0 0; text-align: center; font-size: 14px; font-weight: 600; color: var(--green-dark); }
+
+    /* sections */
+    .vc-sec { padding: 20px 0 22px; border-top: 1px solid var(--line); }
+    .vc-sec h2 { margin-bottom: 10px; font-family: 'Karla', system-ui, sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+    .vc-list { list-style: none; margin: 0; padding: 0; }
+    .vc-list li { display: flex; align-items: center; gap: 8px; }
+    .row { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; margin: 0 -10px; padding: 10px; border-radius: 16px; color: var(--ink); text-decoration: none; transition: background .2s; }
+    a.row:hover { background: var(--green-tint); }
+    .row .ic { width: 42px; height: 42px; border-radius: 13px; }
+    .row .ic svg { width: 20px; height: 20px; }
+    .row b { display: block; font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
+    .row small { display: block; margin-top: 1px; font-size: 13.5px; color: var(--ink-soft); }
+    .wa-btn { width: 46px; height: 46px; border-radius: 50%; transition: transform .2s; }
+    .wa-btn:hover { transform: translateY(-2px); }
+
+    .vc-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 4px 0 14px; padding: 0; }
+    .vc-chips a { display: block; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; transition: background .2s, border-color .2s, color .2s; }
+    .vc-chips a:hover { background: var(--green-tint); border-color: var(--green); color: var(--green-dark); }
+    .vc-more { font-size: 15px; font-weight: 700; text-decoration: none; }
+    .vc-more:hover { text-decoration: underline; }
+
+    .vc-qr { display: flex; align-items: center; gap: 18px; }
+    .vc-qr .code { flex: none; padding: 12px; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+    .vc-qr .code img { width: 116px; height: 116px; }
+    .vc-qr h2 { margin-bottom: 6px; }
+    .vc-qr p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
+    .vc-qr strong { color: var(--ink); }
+
+    .vc-foot { padding: 18px 24px calc(26px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--bg); text-align: center; font-size: 13.5px; color: var(--ink-soft); }
+    .vc-foot a { color: var(--ink-soft); }
+
+    /* a short rise as the card opens (site.css turns animations off under reduced motion) */
+    @keyframes rise { from { opacity: 0; translate: 0 12px; } }
+    @keyframes pop { from { opacity: 0; scale: .85; } }
+    .vc-emblem { animation: pop .5s cubic-bezier(.2, .8, .3, 1.2) both; }
+    .vc-id, .vc-quick, .vc-cta, .vc-sec { animation: rise .55s cubic-bezier(.2, .7, .3, 1) both; }
+    .vc-id { animation-delay: .08s; }
+    .vc-quick { animation-delay: .16s; }
+    .vc-cta { animation-delay: .22s; }
+    .vc-sec { animation-delay: .28s; }
+
+    @media (max-width: 360px) {
+      .vc-body { padding: 16px 16px 8px; }
+      .vc-quick .ic { width: 50px; height: 50px; border-radius: 16px; }
+      .vc-cta { grid-template-columns: 1fr; }
+      .vc-qr { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <main class="vc">
+    <div class="vc-band" aria-hidden="true">
+      <!-- faint sugarcane leaves -->
+      <svg viewBox="0 0 190 150" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2" stroke-linecap="round">
+        <path d="M30 150C40 96 84 46 176 14 154 78 104 124 30 150z" />
+        <path d="M30 150C76 104 122 60 176 14M78 112l-6-26M106 86l-4-30M132 60l-1-28M98 98l28 4M124 72l28 2" />
+        <path d="M116 150c4-40 26-74 70-96-6 46-30 78-70 96zM116 150c18-32 42-64 70-96" />
+      </svg>
+    </div>
+
+    <div class="vc-emblem"><img src="/assets/earthplatter-emblem-240.webp" alt="" width="104" height="104" /></div>
+
+    <div class="vc-body">
+      <div class="vc-id">
+        <h1><img src="/assets/earthplatter-wordmark.webp" alt="EarthPlatter" width="214" height="32" /></h1>
+        <p class="vc-tag">Compostable tableware from sugarcane</p>
+        <p class="vc-role">Supplier &amp; exporter · Ahmedabad, India</p>
+      </div>
+
+      <ul class="vc-quick" aria-label="Quick actions">
+        <li><a href="tel:+919998068755"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg></span>Call</a></li>
+        <li><a href="https://wa.me/919998068755?text=Hello%20EarthPlatter%2C%20I%27d%20like%20to%20know%20more%20about%20your%20bagasse%20tableware."><span class="ic wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.2-.2.2-.4.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2-.2-.3 0-.5.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.9 9.9 0 1 1 8.3 4.6zm8.4-18.3A11.8 11.8 0 0 0 12 0C5.5 0 .2 5.3.2 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 0 0 5.7 1.4c6.5 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.6-8.3z" /></svg></span>WhatsApp</a></li>
+        <li><a href="mailto:contact@earthplatter.com?subject=EarthPlatter%20enquiry"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 6-10 7L2 6" /></svg></span>Email</a></li>
+        <li><a href="/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg></span>Website</a></li>
+      </ul>
+
+      <div class="vc-cta">
+        <a class="btn btn-primary" href="/assets/earthplatter.vcf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M19 8v6M22 11h-6" /></svg>Save contact</a>
+        <button class="btn btn-soft" type="button" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>Share</button>
+      </div>
+      <p class="vc-status" id="status" role="status" aria-live="polite"></p>
+
+      <section class="vc-sec" aria-labelledby="reach-title">
+        <h2 id="reach-title">Get in touch</h2>
+        <ul class="vc-list">
+          <li>
+            <a class="row" href="tel:+919998068755"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg></span><span><b>+91 99980 68755</b><small>Call or WhatsApp</small></span></a>
+            <a class="ic wa wa-btn" href="https://wa.me/919998068755?text=Hello%20EarthPlatter%2C%20I%27d%20like%20to%20know%20more%20about%20your%20bagasse%20tableware." aria-label="WhatsApp +91 99980 68755"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.2-.2.2-.4.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2-.2-.3 0-.5.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.9 9.9 0 1 1 8.3 4.6zm8.4-18.3A11.8 11.8 0 0 0 12 0C5.5 0 .2 5.3.2 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 0 0 5.7 1.4c6.5 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.6-8.3z" /></svg></a>
+          </li>
+          <li>
+            <a class="row" href="tel:+919428863154"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg></span><span><b>+91 94288 63154</b><small>Call or WhatsApp</small></span></a>
+            <a class="ic wa wa-btn" href="https://wa.me/919428863154?text=Hello%20EarthPlatter%2C%20I%27d%20like%20to%20know%20more%20about%20your%20bagasse%20tableware." aria-label="WhatsApp +91 94288 63154"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.2-.2.2-.4.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2-.2-.3 0-.5.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.9 9.9 0 1 1 8.3 4.6zm8.4-18.3A11.8 11.8 0 0 0 12 0C5.5 0 .2 5.3.2 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 0 0 5.7 1.4c6.5 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.6-8.3z" /></svg></a>
+          </li>
+          <li>
+            <a class="row" href="mailto:contact@earthplatter.com?subject=EarthPlatter%20enquiry"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 6-10 7L2 6" /></svg></span><span><b>contact@earthplatter.com</b><small>Quotes, samples and bulk orders</small></span></a>
+          </li>
+          <li>
+            <a class="row" href="/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg></span><span><b>earthplatter.com</b><small>From cane field to compost</small></span></a>
+          </li>
+          <li>
+            <div class="row"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg></span><span><b>Ahmedabad, Gujarat, India</b><small>Delivering across India · export enquiries welcome</small></span></div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="vc-sec" aria-labelledby="range-title">
+        <h2 id="range-title">What we supply</h2>
+        <ul class="vc-chips">
+          <li><a href="/products#plates">Round plates</a></li>
+          <li><a href="/products#compartment">Compartment plates &amp; trays</a></li>
+          <li><a href="/products#bowls">Bowls</a></li>
+          <li><a href="/products#clamshells">Clamshells</a></li>
+          <li><a href="/products#containers">Containers</a></li>
+          <li><a href="/products#straws">Paper straws</a></li>
+          <li><a href="/products#cutlery">Paper cutlery</a></li>
+        </ul>
+        <a class="vc-more" href="/products">See the full range →</a>
+      </section>
+
+      <section class="vc-sec vc-qr" aria-labelledby="scan-title">
+        <div class="code"><img src="/assets/card-qr.svg" alt="QR code that opens earthplatter.com/card" width="116" height="116" /></div>
+        <div>
+          <h2 id="scan-title">Scan to open</h2>
+          <p>Show this code to share the card in person. It opens <strong>earthplatter.com/card</strong></p>
+        </div>
+      </section>
+    </div>
+
+    <footer class="vc-foot">© EarthPlatter · <a href="/">earthplatter.com</a></footer>
+  </main>
+
+  <script>
+    // Share: the phone's share sheet (WhatsApp, SMS, …) where there is one, otherwise copy the link.
+    (function () {
+      var CARD_URL = 'https://earthplatter.com/card';
+      var button = document.getElementById('share');
+      var status = document.getElementById('status');
+      var timer;
+
+      function say(text) {
+        status.textContent = text;
+        clearTimeout(timer);
+        timer = setTimeout(function () { status.textContent = ''; }, 5000);
+      }
+      function track(method) {
+        if (window.gtag) gtag('event', 'share', { method: method, content_type: 'card', item_id: 'card' });
+      }
+
+      button.addEventListener('click', function () {
+        if (navigator.share) {
+          navigator.share({
+            title: 'EarthPlatter',
+            text: 'EarthPlatter: compostable tableware from sugarcane. Call, WhatsApp or save the contact here:',
+            url: CARD_URL
+          }).then(function () { track('share_sheet'); }, function () { /* closed without sharing */ });
+          return;
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(CARD_URL).then(
+            function () { say('Link copied: earthplatter.com/card'); track('copy_link'); },
+            function () { say('Share this link: ' + CARD_URL); }
+          );
+          return;
+        }
+        say('Share this link: ' + CARD_URL);
+      });
+    })();
+  </script>
+</body>
+</html>
