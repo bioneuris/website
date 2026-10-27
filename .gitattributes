@@ -1,0 +1,2 @@
+# vCards need CRLF line endings (RFC 6350), including on the Linux server
+*.vcf text eol=crlf
