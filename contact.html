@@ -167,7 +167,7 @@
             <input class="field" name="phone" type="tel" autocomplete="tel-national" aria-label="Phone number (required)" placeholder="Phone Number*" required />
           </div>
           <textarea class="field full" name="message" rows="6" aria-label="Your requirements (required)" placeholder="Tell Us About Your Requirements*" required></textarea>
-          <p class="form-note full">We use these details only to reply to your enquiry. FormSubmit delivers them to our inbox. See our <a href="/privacy">privacy policy</a>.</p>
+          <p class="form-note full">We use these details only to reply to your enquiry. Our server emails them straight to our inbox. See our <a href="/privacy">privacy policy</a>.</p>
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
           <div class="submit-row">
             <button type="submit" class="submit" id="submit">
@@ -190,10 +190,9 @@
   </footer>
 
   <script>
-    // FormSubmit relays the form to CONTACT_EMAIL
-    // (the first submission triggers a one-time activation email there).
-    const CONTACT_EMAIL = 'contact@earthplatter.com';
-    const CONTACT_ENDPOINT = 'https://formsubmit.co/ajax/' + CONTACT_EMAIL;
+    // enquiry.php on our own server emails the form to our inbox over SMTP (see CLAUDE.md).
+    // It needs PHP, so the form only works on the live site, not under `npx serve`.
+    const CONTACT_ENDPOINT = '/enquiry.php';
 
     // [ISO 3166 alpha-2, name, dial code]; flags load from flagcdn.com by ISO code
     const COUNTRIES = [
@@ -293,7 +292,17 @@
 
     // ---- submit ----
     const form = $('contact-form'), status = $('status'), submit = $('submit'), label = $('submit-label');
-    function setStatus(kind, html) { status.className = 'status ' + kind; status.innerHTML = html; window.bnMotion?.pop(status); }
+    // Shows a status line; with `emailTail`, it ends by offering our email address instead.
+    function setStatus(kind, text, emailTail) {
+      status.className = 'status ' + kind;
+      status.textContent = text;
+      if (emailTail) {
+        const a = document.createElement('a');
+        a.href = 'mailto:contact@earthplatter.com'; a.textContent = 'contact@earthplatter.com';
+        status.append(' ' + emailTail + ' ', a, '.');
+      }
+      window.bnMotion?.pop(status);
+    }
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
@@ -305,27 +314,29 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
-            _subject: 'EarthPlatter website enquiry: ' + f.subject,
-            _replyto: f.email,
-            _template: 'table',
-            _captcha: 'false',
-            Name: f.name,
-            Email: f.email,
-            Company: f.company || '-',
-            Designation: f.designation || '-',
-            Phone: selected.dial + ' ' + f.phone + ' (' + selected.name + ')',
-            Subject: f.subject,
-            Requirements: f.message,
+            name: f.name,
+            email: f.email,
+            company: f.company,
+            designation: f.designation,
+            phone: selected.dial + ' ' + f.phone,
+            country: selected.name,
+            subject: f.subject,
+            message: f.message,
+            _honey: f._honey,
           }),
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'HTTP ' + res.status);
+        if (!res.ok || data.success !== true) {
+          // 4xx answers say what to fix (e.g. "Please enter a valid email address.")
+          throw Object.assign(new Error(data.message || 'HTTP ' + res.status), { reason: res.status < 500 ? data.message : '' });
+        }
         form.reset();
         window.gtag?.('event', 'generate_lead', { lead_source: 'contact form' });
         setStatus('ok', 'Thank you! Your message has been sent. We’ll get back to you soon.');
       } catch (err) {
         console.error('Contact form failed:', err);
-        setStatus('err', 'Sorry, your message couldn’t be sent. Please try again or email us at <a href="mailto:contact@earthplatter.com">contact@earthplatter.com</a>.');
+        if (err.reason) setStatus('err', err.reason, 'You can also email us at');
+        else setStatus('err', 'Sorry, your message couldn’t be sent.', 'Please try again, or email us at');
       } finally {
         submit.disabled = false; label.textContent = 'Get In Touch';
       }

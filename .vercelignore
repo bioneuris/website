@@ -16,5 +16,9 @@
 # Apache rules for the ServerByte hosting. Vercel uses vercel.json instead.
 /.htaccess
 
+# The contact form's PHP mail code. Vercel doesn't run PHP (it would serve the source).
+/enquiry.php
+/lib
+
 # SEO audit reports (made by the claude-seo skills)
 /*-audit
