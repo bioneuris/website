@@ -46,14 +46,14 @@ footer a { color: var(--ink-soft); }
 
 @media (max-width: 600px) {
   .wrap { padding: 0 16px; }
-  .nav a { padding: 8px 10px; font-size: 14px; }
+  .nav a { padding: 11px 10px; font-size: 14px; }
   .nav .hide-sm { display: none; }
   .brand { gap: 8px; }
   .brand-mark { width: 34px; height: 34px; }
   .brand-name { height: 16px; }
 }
 /* phones: a smaller logo and a tighter nav, so both fit on one line */
-@media (max-width: 440px) { .nav { gap: 2px; } .nav a { padding: 7px 9px; } }
+@media (max-width: 440px) { .nav { gap: 2px; } .nav a { padding: 10px 9px; } }
 @media (max-width: 420px) { .brand { gap: 6px; } .brand-mark { width: 30px; height: 30px; } .brand-name { height: 14px; } }
 /* narrowest phones: emblem only (the link keeps its aria-label) */
 @media (max-width: 380px) { .brand-name { display: none; } .brand-mark { width: 34px; height: 34px; } }

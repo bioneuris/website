@@ -136,9 +136,15 @@ function mountScrollWorld(container, config) {
   [sky, scrollbar, topbar, stage, copylayer, route, hint, track].forEach(n => container.appendChild(n));
 
   // segment scenes
-  SEGMENTS.forEach(s => {
+  // Patched from the scroll-world skill template: segment 0 is always the LCP
+  // candidate (the hero scene, visible at load) and its still is already preloaded
+  // with fetchpriority="high" in <head>, so it must not be loading="lazy" too —
+  // that pairing was delaying paint by ~2.5s in Lighthouse. Re-apply after any
+  // re-sync from .claude/skills/scroll-world/references/scrub-engine.js.
+  SEGMENTS.forEach((s, i) => {
     const scene = el('div', 'sw-scene'); scene.style.setProperty('--sw-accent', s.accent || '');
-    const img = el('img', 'sw-scene__still'); img.alt = ''; img.decoding = 'async'; img.loading = 'lazy';
+    const img = el('img', 'sw-scene__still'); img.alt = ''; img.decoding = 'async';
+    if (i === 0) { img.loading = 'eager'; img.fetchPriority = 'high'; } else { img.loading = 'lazy'; }
     const poster = (isMobile() && s.stillM) ? s.stillM : s.still;
     if (poster) img.src = poster;
     scene.appendChild(img); stage.appendChild(scene);

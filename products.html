@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <!-- Google Analytics 4: see assets/analytics.js -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5B1P791977"></script>
-  <script src="/assets/analytics.js"></script>
+  <script src="/assets/analytics.js" defer></script>
   <title>Bagasse Plates, Bowls, Clamshells &amp; Containers | EarthPlatter</title>
   <meta name="description" content="Bagasse round and compartment plates, bowls, clamshells and containers, plus paper straws and cutlery: 37 products with exact sizes, for India and export." />
   <link rel="canonical" href="https://earthplatter.com/products" />
@@ -20,55 +20,73 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="EarthPlatter logo above bagasse plates, bowls, a clamshell, containers, a cup and cutlery" />
   <meta name="twitter:card" content="summary_large_image" />
-  <!-- product catalogue for Google: see CLAUDE.md Products and contact -->
+  <!-- product catalogue for Google: see CLAUDE.md Products and contact.
+       Each Product has its own @id/url, the card's id="p-…" anchor on this page
+       (not a shared category anchor) — a listing page needs unique identifiers
+       per item, wrapped in an ItemList, not 37 bare Product entities. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@graph": [
-      { "@type": "Product", "name": "6\" Round Plate", "image": "https://earthplatter.com/assets/products/round-plates/6-inch.webp", "description": "Sugarcane bagasse round plate, 150 mm diameter, 13 mm depth.", "material": "Sugarcane bagasse", "category": "Round Plates", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#plates" },
-      { "@type": "Product", "name": "7\" Round Plate", "image": "https://earthplatter.com/assets/products/round-plates/7-inch.webp", "description": "Sugarcane bagasse round plate, 178 mm diameter, 17 mm depth.", "material": "Sugarcane bagasse", "category": "Round Plates", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#plates" },
-      { "@type": "Product", "name": "9\" Round Plate", "image": "https://earthplatter.com/assets/products/round-plates/9-inch.webp", "description": "Sugarcane bagasse round plate, 225 mm diameter, 18 mm depth.", "material": "Sugarcane bagasse", "category": "Round Plates", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#plates" },
-      { "@type": "Product", "name": "10\" Round Plate", "image": "https://earthplatter.com/assets/products/round-plates/10-inch.webp", "description": "Sugarcane bagasse round plate, 250 mm diameter, 18 mm depth.", "material": "Sugarcane bagasse", "category": "Round Plates", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#plates" },
-      { "@type": "Product", "name": "12\" Round Plate", "image": "https://earthplatter.com/assets/products/round-plates/12-inch.webp", "description": "Sugarcane bagasse round plate, 302 mm diameter, 24 mm depth.", "material": "Sugarcane bagasse", "category": "Round Plates", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#plates" },
+    "@type": "CollectionPage",
+    "@id": "https://earthplatter.com/products#page",
+    "name": "Bagasse Plates, Bowls, Clamshells & Containers | EarthPlatter",
+    "url": "https://earthplatter.com/products",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://earthplatter.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://earthplatter.com/products" }
+      ]
+    },
+    "mainEntity": {
+      "@type": "ItemList",
+      "numberOfItems": 37,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-6-inch-round-plate", "name": "6\" Round Plate", "url": "https://earthplatter.com/products#p-6-inch-round-plate", "image": "https://earthplatter.com/assets/products/round-plates/6-inch.webp", "description": "Sugarcane bagasse round plate, 150 mm diameter, 13 mm depth.", "material": "Sugarcane bagasse", "category": "Round Plates", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 2, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-7-inch-round-plate", "name": "7\" Round Plate", "url": "https://earthplatter.com/products#p-7-inch-round-plate", "image": "https://earthplatter.com/assets/products/round-plates/7-inch.webp", "description": "Sugarcane bagasse round plate, 178 mm diameter, 17 mm depth.", "material": "Sugarcane bagasse", "category": "Round Plates", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 3, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-9-inch-round-plate", "name": "9\" Round Plate", "url": "https://earthplatter.com/products#p-9-inch-round-plate", "image": "https://earthplatter.com/assets/products/round-plates/9-inch.webp", "description": "Sugarcane bagasse round plate, 225 mm diameter, 18 mm depth.", "material": "Sugarcane bagasse", "category": "Round Plates", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 4, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-10-inch-round-plate", "name": "10\" Round Plate", "url": "https://earthplatter.com/products#p-10-inch-round-plate", "image": "https://earthplatter.com/assets/products/round-plates/10-inch.webp", "description": "Sugarcane bagasse round plate, 250 mm diameter, 18 mm depth.", "material": "Sugarcane bagasse", "category": "Round Plates", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 5, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-12-inch-round-plate", "name": "12\" Round Plate", "url": "https://earthplatter.com/products#p-12-inch-round-plate", "image": "https://earthplatter.com/assets/products/round-plates/12-inch.webp", "description": "Sugarcane bagasse round plate, 302 mm diameter, 24 mm depth.", "material": "Sugarcane bagasse", "category": "Round Plates", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
 
-      { "@type": "Product", "name": "9x3 Compartment Plate", "image": "https://earthplatter.com/assets/products/compartment/9x3.webp", "description": "Sugarcane bagasse 3-compartment plate, 225 mm diameter, 20 mm depth.", "material": "Sugarcane bagasse", "category": "Compartment Plates & Trays", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#compartment" },
-      { "@type": "Product", "name": "10x3 Compartment Plate", "image": "https://earthplatter.com/assets/products/compartment/10x3.webp", "description": "Sugarcane bagasse 3-compartment plate, 250 mm diameter, 19 mm depth.", "material": "Sugarcane bagasse", "category": "Compartment Plates & Trays", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#compartment" },
-      { "@type": "Product", "name": "11x4 Compartment Plate", "image": "https://earthplatter.com/assets/products/compartment/11x4.webp", "description": "Sugarcane bagasse 4-compartment plate, 275 mm diameter, 30 mm depth.", "material": "Sugarcane bagasse", "category": "Compartment Plates & Trays", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#compartment" },
-      { "@type": "Product", "name": "12x4 Compartment Plate", "image": "https://earthplatter.com/assets/products/compartment/12x4.webp", "description": "Sugarcane bagasse 4-compartment plate, 305 mm diameter, 25 mm depth.", "material": "Sugarcane bagasse", "category": "Compartment Plates & Trays", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#compartment" },
-      { "@type": "Product", "name": "Square 3 Compartment Plate", "image": "https://earthplatter.com/assets/products/compartment/square-3-compartment.webp", "description": "Sugarcane bagasse 3-compartment square plate, 215 x 215 mm, 24 mm depth.", "material": "Sugarcane bagasse", "category": "Compartment Plates & Trays", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#compartment" },
-      { "@type": "Product", "name": "5 Compartment Plate", "image": "https://earthplatter.com/assets/products/compartment/5-compartment.webp", "description": "Sugarcane bagasse 5-compartment plate, 282 x 220 mm, 30 mm depth.", "material": "Sugarcane bagasse", "category": "Compartment Plates & Trays", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#compartment" },
-      { "@type": "Product", "name": "6 Compartment Meal Tray", "image": "https://earthplatter.com/assets/products/compartment/6-compartment-tray.webp", "description": "Sugarcane bagasse 6-compartment meal tray, 304 x 228 mm, 33 mm depth.", "material": "Sugarcane bagasse", "category": "Compartment Plates & Trays", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#compartment" },
+        { "@type": "ListItem", "position": 6, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-9x3-compartment-plate", "name": "9x3 Compartment Plate", "url": "https://earthplatter.com/products#p-9x3-compartment-plate", "image": "https://earthplatter.com/assets/products/compartment/9x3.webp", "description": "Sugarcane bagasse 3-compartment plate, 225 mm diameter, 20 mm depth.", "material": "Sugarcane bagasse", "category": "Compartment Plates & Trays", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 7, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-10x3-compartment-plate", "name": "10x3 Compartment Plate", "url": "https://earthplatter.com/products#p-10x3-compartment-plate", "image": "https://earthplatter.com/assets/products/compartment/10x3.webp", "description": "Sugarcane bagasse 3-compartment plate, 250 mm diameter, 19 mm depth.", "material": "Sugarcane bagasse", "category": "Compartment Plates & Trays", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 8, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-11x4-compartment-plate", "name": "11x4 Compartment Plate", "url": "https://earthplatter.com/products#p-11x4-compartment-plate", "image": "https://earthplatter.com/assets/products/compartment/11x4.webp", "description": "Sugarcane bagasse 4-compartment plate, 275 mm diameter, 30 mm depth.", "material": "Sugarcane bagasse", "category": "Compartment Plates & Trays", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 9, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-12x4-compartment-plate", "name": "12x4 Compartment Plate", "url": "https://earthplatter.com/products#p-12x4-compartment-plate", "image": "https://earthplatter.com/assets/products/compartment/12x4.webp", "description": "Sugarcane bagasse 4-compartment plate, 305 mm diameter, 25 mm depth.", "material": "Sugarcane bagasse", "category": "Compartment Plates & Trays", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 10, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-square-3-compartment-plate", "name": "Square 3 Compartment Plate", "url": "https://earthplatter.com/products#p-square-3-compartment-plate", "image": "https://earthplatter.com/assets/products/compartment/square-3-compartment.webp", "description": "Sugarcane bagasse 3-compartment square plate, 215 x 215 mm, 24 mm depth.", "material": "Sugarcane bagasse", "category": "Compartment Plates & Trays", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 11, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-5-compartment-plate", "name": "5 Compartment Plate", "url": "https://earthplatter.com/products#p-5-compartment-plate", "image": "https://earthplatter.com/assets/products/compartment/5-compartment.webp", "description": "Sugarcane bagasse 5-compartment plate, 282 x 220 mm, 30 mm depth.", "material": "Sugarcane bagasse", "category": "Compartment Plates & Trays", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 12, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-6-compartment-meal-tray", "name": "6 Compartment Meal Tray", "url": "https://earthplatter.com/products#p-6-compartment-meal-tray", "image": "https://earthplatter.com/assets/products/compartment/6-compartment-tray.webp", "description": "Sugarcane bagasse 6-compartment meal tray, 304 x 228 mm, 33 mm depth.", "material": "Sugarcane bagasse", "category": "Compartment Plates & Trays", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
 
-      { "@type": "Product", "name": "Round Bowl 120 ml", "image": "https://earthplatter.com/assets/products/bowls/120ml.webp", "description": "Sugarcane bagasse round bowl, 120 ml (4 oz), 100 mm diameter, 31 mm depth.", "material": "Sugarcane bagasse", "category": "Bowls & Small Plates", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#bowls" },
-      { "@type": "Product", "name": "Round Bowl 180 ml", "image": "https://earthplatter.com/assets/products/bowls/180ml.webp", "description": "Sugarcane bagasse round bowl, 180 ml (6 oz), 115 mm diameter, 38 mm depth.", "material": "Sugarcane bagasse", "category": "Bowls & Small Plates", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#bowls" },
-      { "@type": "Product", "name": "Round Bowl 240 ml", "image": "https://earthplatter.com/assets/products/bowls/240ml.webp", "description": "Sugarcane bagasse round bowl, 240 ml (8 oz), 140 mm diameter, 39 mm depth.", "material": "Sugarcane bagasse", "category": "Bowls & Small Plates", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#bowls" },
-      { "@type": "Product", "name": "Round Bowl 360 ml", "image": "https://earthplatter.com/assets/products/bowls/360ml.webp", "description": "Sugarcane bagasse round bowl, 360 ml (12 oz), 150 mm diameter, 40 mm depth.", "material": "Sugarcane bagasse", "category": "Bowls & Small Plates", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#bowls" },
-      { "@type": "Product", "name": "Dona Bowl 4\"", "image": "https://earthplatter.com/assets/products/bowls/dona-4inch.webp", "description": "Sugarcane bagasse dona bowl, 98 x 98 mm, 29 mm depth.", "material": "Sugarcane bagasse", "category": "Bowls & Small Plates", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#bowls" },
-      { "@type": "Product", "name": "Square Plate", "image": "https://earthplatter.com/assets/products/bowls/7-inch-square-plate.webp", "description": "Sugarcane bagasse square plate, 150 x 150 mm, 22 mm depth.", "material": "Sugarcane bagasse", "category": "Bowls & Small Plates", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#bowls" },
+        { "@type": "ListItem", "position": 13, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-round-bowl-120ml", "name": "Round Bowl 120 ml", "url": "https://earthplatter.com/products#p-round-bowl-120ml", "image": "https://earthplatter.com/assets/products/bowls/120ml.webp", "description": "Sugarcane bagasse round bowl, 120 ml (4 oz), 100 mm diameter, 31 mm depth.", "material": "Sugarcane bagasse", "category": "Bowls & Small Plates", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 14, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-round-bowl-180ml", "name": "Round Bowl 180 ml", "url": "https://earthplatter.com/products#p-round-bowl-180ml", "image": "https://earthplatter.com/assets/products/bowls/180ml.webp", "description": "Sugarcane bagasse round bowl, 180 ml (6 oz), 115 mm diameter, 38 mm depth.", "material": "Sugarcane bagasse", "category": "Bowls & Small Plates", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 15, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-round-bowl-240ml", "name": "Round Bowl 240 ml", "url": "https://earthplatter.com/products#p-round-bowl-240ml", "image": "https://earthplatter.com/assets/products/bowls/240ml.webp", "description": "Sugarcane bagasse round bowl, 240 ml (8 oz), 140 mm diameter, 39 mm depth.", "material": "Sugarcane bagasse", "category": "Bowls & Small Plates", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 16, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-round-bowl-360ml", "name": "Round Bowl 360 ml", "url": "https://earthplatter.com/products#p-round-bowl-360ml", "image": "https://earthplatter.com/assets/products/bowls/360ml.webp", "description": "Sugarcane bagasse round bowl, 360 ml (12 oz), 150 mm diameter, 40 mm depth.", "material": "Sugarcane bagasse", "category": "Bowls & Small Plates", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 17, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-dona-bowl-4inch", "name": "Dona Bowl 4\"", "url": "https://earthplatter.com/products#p-dona-bowl-4inch", "image": "https://earthplatter.com/assets/products/bowls/dona-4inch.webp", "description": "Sugarcane bagasse dona bowl, 98 x 98 mm, 29 mm depth.", "material": "Sugarcane bagasse", "category": "Bowls & Small Plates", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 18, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-square-plate", "name": "Square Plate", "url": "https://earthplatter.com/products#p-square-plate", "image": "https://earthplatter.com/assets/products/bowls/7-inch-square-plate.webp", "description": "Sugarcane bagasse square plate, 150 x 150 mm, 22 mm depth.", "material": "Sugarcane bagasse", "category": "Bowls & Small Plates", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
 
-      { "@type": "Product", "name": "6\" x 6\" Clamshell", "image": "https://earthplatter.com/assets/products/clamshells/6x6.webp", "description": "Sugarcane bagasse hinged clamshell, 153.5 x 150 mm, 38 mm depth.", "material": "Sugarcane bagasse", "category": "Clamshells", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#clamshells" },
-      { "@type": "Product", "name": "8\" x 8\" Clamshell", "image": "https://earthplatter.com/assets/products/clamshells/8x8.webp", "description": "Sugarcane bagasse hinged clamshell, 205 x 205 mm, 45 mm depth.", "material": "Sugarcane bagasse", "category": "Clamshells", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#clamshells" },
-      { "@type": "Product", "name": "9\" x 6\" Clamshell", "image": "https://earthplatter.com/assets/products/clamshells/9x6.webp", "description": "Sugarcane bagasse hinged clamshell, 240 x 145 mm, 40 mm depth.", "material": "Sugarcane bagasse", "category": "Clamshells", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#clamshells" },
-      { "@type": "Product", "name": "9\" x 9\" Clamshell", "image": "https://earthplatter.com/assets/products/clamshells/9x9.webp", "description": "Sugarcane bagasse hinged clamshell, 229 x 229 mm, 45 mm depth.", "material": "Sugarcane bagasse", "category": "Clamshells", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#clamshells" },
-      { "@type": "Product", "name": "8\" x 3 Compartment Clamshell", "image": "https://earthplatter.com/assets/products/clamshells/8x3-compartment.webp", "description": "Sugarcane bagasse hinged 3-compartment clamshell, 205 x 205 mm, 43 mm depth.", "material": "Sugarcane bagasse", "category": "Clamshells", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#clamshells" },
-      { "@type": "Product", "name": "9\" x 3 Compartment Clamshell", "image": "https://earthplatter.com/assets/products/clamshells/9x3-compartment.webp", "description": "Sugarcane bagasse hinged 3-compartment clamshell, 230 x 230 mm, 40 mm depth.", "material": "Sugarcane bagasse", "category": "Clamshells", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#clamshells" },
+        { "@type": "ListItem", "position": 19, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-clamshell-6x6", "name": "6\" x 6\" Clamshell", "url": "https://earthplatter.com/products#p-clamshell-6x6", "image": "https://earthplatter.com/assets/products/clamshells/6x6.webp", "description": "Sugarcane bagasse hinged clamshell, 153.5 x 150 mm, 38 mm depth.", "material": "Sugarcane bagasse", "category": "Clamshells", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 20, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-clamshell-8x8", "name": "8\" x 8\" Clamshell", "url": "https://earthplatter.com/products#p-clamshell-8x8", "image": "https://earthplatter.com/assets/products/clamshells/8x8.webp", "description": "Sugarcane bagasse hinged clamshell, 205 x 205 mm, 45 mm depth.", "material": "Sugarcane bagasse", "category": "Clamshells", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 21, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-clamshell-9x6", "name": "9\" x 6\" Clamshell", "url": "https://earthplatter.com/products#p-clamshell-9x6", "image": "https://earthplatter.com/assets/products/clamshells/9x6.webp", "description": "Sugarcane bagasse hinged clamshell, 240 x 145 mm, 40 mm depth.", "material": "Sugarcane bagasse", "category": "Clamshells", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 22, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-clamshell-9x9", "name": "9\" x 9\" Clamshell", "url": "https://earthplatter.com/products#p-clamshell-9x9", "image": "https://earthplatter.com/assets/products/clamshells/9x9.webp", "description": "Sugarcane bagasse hinged clamshell, 229 x 229 mm, 45 mm depth.", "material": "Sugarcane bagasse", "category": "Clamshells", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 23, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-clamshell-8x3-compartment", "name": "8\" x 3 Compartment Clamshell", "url": "https://earthplatter.com/products#p-clamshell-8x3-compartment", "image": "https://earthplatter.com/assets/products/clamshells/8x3-compartment.webp", "description": "Sugarcane bagasse hinged 3-compartment clamshell, 205 x 205 mm, 43 mm depth.", "material": "Sugarcane bagasse", "category": "Clamshells", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 24, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-clamshell-9x3-compartment", "name": "9\" x 3 Compartment Clamshell", "url": "https://earthplatter.com/products#p-clamshell-9x3-compartment", "image": "https://earthplatter.com/assets/products/clamshells/9x3-compartment.webp", "description": "Sugarcane bagasse hinged 3-compartment clamshell, 230 x 230 mm, 40 mm depth.", "material": "Sugarcane bagasse", "category": "Clamshells", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
 
-      { "@type": "Product", "name": "500 ml Container with Lid", "image": "https://earthplatter.com/assets/products/containers/500ml-container.webp", "description": "Sugarcane bagasse container with lid, 500 ml, base 185 x 142 x 45 mm.", "material": "Sugarcane bagasse", "category": "Containers & Bowls with Lid", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#containers" },
-      { "@type": "Product", "name": "750 ml Container with Lid", "image": "https://earthplatter.com/assets/products/containers/750ml-container.webp", "description": "Sugarcane bagasse container with lid, 750 ml, base 196 x 153 x 56 mm.", "material": "Sugarcane bagasse", "category": "Containers & Bowls with Lid", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#containers" },
-      { "@type": "Product", "name": "500 ml Bowl with Lid", "image": "https://earthplatter.com/assets/products/containers/500ml-bowl.webp", "description": "Sugarcane bagasse bowl with lid, 500 ml, bowl diameter 158 mm, 56 mm depth.", "material": "Sugarcane bagasse", "category": "Containers & Bowls with Lid", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#containers" },
-      { "@type": "Product", "name": "750 ml Bowl with Lid", "image": "https://earthplatter.com/assets/products/containers/750ml-bowl.webp", "description": "Sugarcane bagasse bowl with lid, 750 ml, bowl diameter 175 mm, 65 mm depth.", "material": "Sugarcane bagasse", "category": "Containers & Bowls with Lid", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#containers" },
-      { "@type": "Product", "name": "1000 ml Bowl with Lid", "image": "https://earthplatter.com/assets/products/containers/1000ml-bowl.webp", "description": "Sugarcane bagasse bowl with lid, 1000 ml, bowl diameter 197 mm, 65 mm depth.", "material": "Sugarcane bagasse", "category": "Containers & Bowls with Lid", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#containers" },
+        { "@type": "ListItem", "position": 25, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-container-500ml", "name": "500 ml Container with Lid", "url": "https://earthplatter.com/products#p-container-500ml", "image": "https://earthplatter.com/assets/products/containers/500ml-container.webp", "description": "Sugarcane bagasse container with lid, 500 ml, base 185 x 142 x 45 mm.", "material": "Sugarcane bagasse", "category": "Containers & Bowls with Lid", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 26, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-container-750ml", "name": "750 ml Container with Lid", "url": "https://earthplatter.com/products#p-container-750ml", "image": "https://earthplatter.com/assets/products/containers/750ml-container.webp", "description": "Sugarcane bagasse container with lid, 750 ml, base 196 x 153 x 56 mm.", "material": "Sugarcane bagasse", "category": "Containers & Bowls with Lid", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 27, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-bowl-with-lid-500ml", "name": "500 ml Bowl with Lid", "url": "https://earthplatter.com/products#p-bowl-with-lid-500ml", "image": "https://earthplatter.com/assets/products/containers/500ml-bowl.webp", "description": "Sugarcane bagasse bowl with lid, 500 ml, bowl diameter 158 mm, 56 mm depth.", "material": "Sugarcane bagasse", "category": "Containers & Bowls with Lid", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 28, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-bowl-with-lid-750ml", "name": "750 ml Bowl with Lid", "url": "https://earthplatter.com/products#p-bowl-with-lid-750ml", "image": "https://earthplatter.com/assets/products/containers/750ml-bowl.webp", "description": "Sugarcane bagasse bowl with lid, 750 ml, bowl diameter 175 mm, 65 mm depth.", "material": "Sugarcane bagasse", "category": "Containers & Bowls with Lid", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 29, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-bowl-with-lid-1000ml", "name": "1000 ml Bowl with Lid", "url": "https://earthplatter.com/products#p-bowl-with-lid-1000ml", "image": "https://earthplatter.com/assets/products/containers/1000ml-bowl.webp", "description": "Sugarcane bagasse bowl with lid, 1000 ml, bowl diameter 197 mm, 65 mm depth.", "material": "Sugarcane bagasse", "category": "Containers & Bowls with Lid", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
 
-      { "@type": "Product", "name": "Plain White Straws", "image": "https://earthplatter.com/assets/products/sippers/plain-white-straws.webp", "description": "Paper straws, plain white, diameters 6-12 mm, lengths 195-230 mm.", "material": "Paper", "category": "Paper Straws", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#straws" },
-      { "@type": "Product", "name": "Single Wrapped Straws", "image": "https://earthplatter.com/assets/products/sippers/single-wrapped-straws.webp", "description": "Individually wrapped paper straws, diameters 6-12 mm, lengths 195-230 mm.", "material": "Paper", "category": "Paper Straws", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#straws" },
-      { "@type": "Product", "name": "Foil Coated Straws", "image": "https://earthplatter.com/assets/products/sippers/foil-coated-straws.webp", "description": "Foil-coated paper straws, diameters 6-12 mm, lengths 195-230 mm.", "material": "Paper, foil coated", "category": "Paper Straws", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#straws" },
-      { "@type": "Product", "name": "Printed Straws", "image": "https://earthplatter.com/assets/products/sippers/printed-straws.webp", "description": "Paper straws in assorted printed patterns.", "material": "Paper", "category": "Paper Straws", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#straws" },
+        { "@type": "ListItem", "position": 30, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-straws-plain-white", "name": "Plain White Straws", "url": "https://earthplatter.com/products#p-straws-plain-white", "image": "https://earthplatter.com/assets/products/sippers/plain-white-straws.webp", "description": "Paper straws, plain white, diameters 6-12 mm, lengths 195-230 mm.", "material": "Paper", "category": "Paper Straws", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 31, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-straws-single-wrapped", "name": "Single Wrapped Straws", "url": "https://earthplatter.com/products#p-straws-single-wrapped", "image": "https://earthplatter.com/assets/products/sippers/single-wrapped-straws.webp", "description": "Individually wrapped paper straws, diameters 6-12 mm, lengths 195-230 mm.", "material": "Paper", "category": "Paper Straws", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 32, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-straws-foil-coated", "name": "Foil Coated Straws", "url": "https://earthplatter.com/products#p-straws-foil-coated", "image": "https://earthplatter.com/assets/products/sippers/foil-coated-straws.webp", "description": "Foil-coated paper straws, diameters 6-12 mm, lengths 195-230 mm.", "material": "Paper, foil coated", "category": "Paper Straws", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 33, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-straws-printed", "name": "Printed Straws", "url": "https://earthplatter.com/products#p-straws-printed", "image": "https://earthplatter.com/assets/products/sippers/printed-straws.webp", "description": "Paper straws in assorted printed patterns.", "material": "Paper", "category": "Paper Straws", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
 
-      { "@type": "Product", "name": "Paper Table Spoon", "image": "https://earthplatter.com/assets/products/cutlery/table-spoon.webp", "description": "Paper table spoon, 158 mm long, 36 mm wide.", "material": "Paper", "category": "Paper Cutlery", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#cutlery" },
-      { "@type": "Product", "name": "Paper Fork", "image": "https://earthplatter.com/assets/products/cutlery/fork.webp", "description": "Paper fork, 158 mm long, 36 mm wide.", "material": "Paper", "category": "Paper Cutlery", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#cutlery" },
-      { "@type": "Product", "name": "Paper Knife", "image": "https://earthplatter.com/assets/products/cutlery/knife.webp", "description": "Paper knife, 158 mm long, 25 mm wide.", "material": "Paper", "category": "Paper Cutlery", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#cutlery" },
-      { "@type": "Product", "name": "Paper Dessert Spoon", "image": "https://earthplatter.com/assets/products/cutlery/dessert-spoon.webp", "description": "Paper dessert spoon, 95 mm long, 25 mm wide.", "material": "Paper", "category": "Paper Cutlery", "brand": { "@type": "Brand", "name": "EarthPlatter" }, "url": "https://earthplatter.com/products#cutlery" }
-    ]
+        { "@type": "ListItem", "position": 34, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-cutlery-table-spoon", "name": "Paper Table Spoon", "url": "https://earthplatter.com/products#p-cutlery-table-spoon", "image": "https://earthplatter.com/assets/products/cutlery/table-spoon.webp", "description": "Paper table spoon, 158 mm long, 36 mm wide.", "material": "Paper", "category": "Paper Cutlery", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 35, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-cutlery-fork", "name": "Paper Fork", "url": "https://earthplatter.com/products#p-cutlery-fork", "image": "https://earthplatter.com/assets/products/cutlery/fork.webp", "description": "Paper fork, 158 mm long, 36 mm wide.", "material": "Paper", "category": "Paper Cutlery", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 36, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-cutlery-knife", "name": "Paper Knife", "url": "https://earthplatter.com/products#p-cutlery-knife", "image": "https://earthplatter.com/assets/products/cutlery/knife.webp", "description": "Paper knife, 158 mm long, 25 mm wide.", "material": "Paper", "category": "Paper Cutlery", "brand": { "@type": "Brand", "name": "EarthPlatter" } } },
+        { "@type": "ListItem", "position": 37, "item": { "@type": "Product", "@id": "https://earthplatter.com/products#p-cutlery-dessert-spoon", "name": "Paper Dessert Spoon", "url": "https://earthplatter.com/products#p-cutlery-dessert-spoon", "image": "https://earthplatter.com/assets/products/cutlery/dessert-spoon.webp", "description": "Paper dessert spoon, 95 mm long, 25 mm wide.", "material": "Paper", "category": "Paper Cutlery", "brand": { "@type": "Brand", "name": "EarthPlatter" } } }
+      ]
+    }
   }
   </script>
   <meta name="theme-color" content="#fdfcf8" />
@@ -212,7 +230,7 @@
           <span class="count">5 products</span>
         </div>
         <ul class="grid" data-reveal-children>
-          <li class="card">
+          <li class="card" id="p-6-inch-round-plate">
             <div class="thumb"><img src="assets/products/round-plates/6-inch.webp" alt="6&quot; Round Plate" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>6" Round Plate</h3>
@@ -220,7 +238,7 @@
               <a class="enquire" href="/contact?product=6%22%20Round%20Plate" aria-label="Enquire about 6&quot; Round Plate">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-7-inch-round-plate">
             <div class="thumb"><img src="assets/products/round-plates/7-inch.webp" alt="7&quot; Round Plate" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>7" Round Plate</h3>
@@ -228,7 +246,7 @@
               <a class="enquire" href="/contact?product=7%22%20Round%20Plate" aria-label="Enquire about 7&quot; Round Plate">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-9-inch-round-plate">
             <div class="thumb"><img src="assets/products/round-plates/9-inch.webp" alt="9&quot; Round Plate" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>9" Round Plate</h3>
@@ -236,7 +254,7 @@
               <a class="enquire" href="/contact?product=9%22%20Round%20Plate" aria-label="Enquire about 9&quot; Round Plate">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-10-inch-round-plate">
             <div class="thumb"><img src="assets/products/round-plates/10-inch.webp" alt="10&quot; Round Plate" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>10" Round Plate</h3>
@@ -244,7 +262,7 @@
               <a class="enquire" href="/contact?product=10%22%20Round%20Plate" aria-label="Enquire about 10&quot; Round Plate">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-12-inch-round-plate">
             <div class="thumb"><img src="assets/products/round-plates/12-inch.webp" alt="12&quot; Round Plate" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>12" Round Plate</h3>
@@ -261,7 +279,7 @@
           <span class="count">7 products</span>
         </div>
         <ul class="grid" data-reveal-children>
-          <li class="card">
+          <li class="card" id="p-9x3-compartment-plate">
             <div class="thumb"><img src="assets/products/compartment/9x3.webp" alt="9x3 Compartment Plate" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>9x3 Compartment Plate</h3>
@@ -269,7 +287,7 @@
               <a class="enquire" href="/contact?product=9x3%20Compartment%20Plate" aria-label="Enquire about 9x3 Compartment Plate">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-10x3-compartment-plate">
             <div class="thumb"><img src="assets/products/compartment/10x3.webp" alt="10x3 Compartment Plate" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>10x3 Compartment Plate</h3>
@@ -277,7 +295,7 @@
               <a class="enquire" href="/contact?product=10x3%20Compartment%20Plate" aria-label="Enquire about 10x3 Compartment Plate">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-11x4-compartment-plate">
             <div class="thumb"><img src="assets/products/compartment/11x4.webp" alt="11x4 Compartment Plate" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>11x4 Compartment Plate</h3>
@@ -285,7 +303,7 @@
               <a class="enquire" href="/contact?product=11x4%20Compartment%20Plate" aria-label="Enquire about 11x4 Compartment Plate">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-12x4-compartment-plate">
             <div class="thumb"><img src="assets/products/compartment/12x4.webp" alt="12x4 Compartment Plate" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>12x4 Compartment Plate</h3>
@@ -293,7 +311,7 @@
               <a class="enquire" href="/contact?product=12x4%20Compartment%20Plate" aria-label="Enquire about 12x4 Compartment Plate">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-square-3-compartment-plate">
             <div class="thumb"><img src="assets/products/compartment/square-3-compartment.webp" alt="Square 3 Compartment Plate" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>Square 3 Compartment Plate</h3>
@@ -301,7 +319,7 @@
               <a class="enquire" href="/contact?product=Square%203%20Compartment%20Plate" aria-label="Enquire about Square 3 Compartment Plate">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-5-compartment-plate">
             <div class="thumb"><img src="assets/products/compartment/5-compartment.webp" alt="5 Compartment Plate" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>5 Compartment Plate</h3>
@@ -309,7 +327,7 @@
               <a class="enquire" href="/contact?product=5%20Compartment%20Plate" aria-label="Enquire about 5 Compartment Plate">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-6-compartment-meal-tray">
             <div class="thumb"><img src="assets/products/compartment/6-compartment-tray.webp" alt="6 Compartment Meal Tray" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>6 Compartment Meal Tray</h3>
@@ -326,7 +344,7 @@
           <span class="count">6 products</span>
         </div>
         <ul class="grid" data-reveal-children>
-          <li class="card">
+          <li class="card" id="p-round-bowl-120ml">
             <div class="thumb"><img src="assets/products/bowls/120ml.webp" alt="Round Bowl 120 ml" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>Round Bowl 120 ml</h3>
@@ -334,7 +352,7 @@
               <a class="enquire" href="/contact?product=Round%20Bowl%20120%20ml" aria-label="Enquire about Round Bowl 120 ml">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-round-bowl-180ml">
             <div class="thumb"><img src="assets/products/bowls/180ml.webp" alt="Round Bowl 180 ml" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>Round Bowl 180 ml</h3>
@@ -342,7 +360,7 @@
               <a class="enquire" href="/contact?product=Round%20Bowl%20180%20ml" aria-label="Enquire about Round Bowl 180 ml">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-round-bowl-240ml">
             <div class="thumb"><img src="assets/products/bowls/240ml.webp" alt="Round Bowl 240 ml" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>Round Bowl 240 ml</h3>
@@ -350,7 +368,7 @@
               <a class="enquire" href="/contact?product=Round%20Bowl%20240%20ml" aria-label="Enquire about Round Bowl 240 ml">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-round-bowl-360ml">
             <div class="thumb"><img src="assets/products/bowls/360ml.webp" alt="Round Bowl 360 ml" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>Round Bowl 360 ml</h3>
@@ -358,7 +376,7 @@
               <a class="enquire" href="/contact?product=Round%20Bowl%20360%20ml" aria-label="Enquire about Round Bowl 360 ml">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-dona-bowl-4inch">
             <div class="thumb"><img src="assets/products/bowls/dona-4inch.webp" alt="Dona Bowl 4&quot;" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>Dona Bowl 4"</h3>
@@ -366,7 +384,7 @@
               <a class="enquire" href="/contact?product=Dona%20Bowl%204%22" aria-label="Enquire about Dona Bowl 4&quot;">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-square-plate">
             <div class="thumb"><img src="assets/products/bowls/7-inch-square-plate.webp" alt="Square Plate" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>Square Plate</h3>
@@ -383,7 +401,7 @@
           <span class="count">6 products</span>
         </div>
         <ul class="grid" data-reveal-children>
-          <li class="card">
+          <li class="card" id="p-clamshell-6x6">
             <div class="thumb"><img src="assets/products/clamshells/6x6.webp" alt="6&quot; x 6&quot; Clamshell" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>6" x 6" Clamshell</h3>
@@ -391,7 +409,7 @@
               <a class="enquire" href="/contact?product=6%22%20x%206%22%20Clamshell" aria-label="Enquire about 6&quot; x 6&quot; Clamshell">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-clamshell-8x8">
             <div class="thumb"><img src="assets/products/clamshells/8x8.webp" alt="8&quot; x 8&quot; Clamshell" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>8" x 8" Clamshell</h3>
@@ -399,7 +417,7 @@
               <a class="enquire" href="/contact?product=8%22%20x%208%22%20Clamshell" aria-label="Enquire about 8&quot; x 8&quot; Clamshell">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-clamshell-9x6">
             <div class="thumb"><img src="assets/products/clamshells/9x6.webp" alt="9&quot; x 6&quot; Clamshell" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>9" x 6" Clamshell</h3>
@@ -407,7 +425,7 @@
               <a class="enquire" href="/contact?product=9%22%20x%206%22%20Clamshell" aria-label="Enquire about 9&quot; x 6&quot; Clamshell">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-clamshell-9x9">
             <div class="thumb"><img src="assets/products/clamshells/9x9.webp" alt="9&quot; x 9&quot; Clamshell" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>9" x 9" Clamshell</h3>
@@ -415,7 +433,7 @@
               <a class="enquire" href="/contact?product=9%22%20x%209%22%20Clamshell" aria-label="Enquire about 9&quot; x 9&quot; Clamshell">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-clamshell-8x3-compartment">
             <div class="thumb"><img src="assets/products/clamshells/8x3-compartment.webp" alt="8&quot; x 3 Compartment Clamshell" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>8" x 3 Compartment Clamshell</h3>
@@ -423,7 +441,7 @@
               <a class="enquire" href="/contact?product=8%22%20x%203%20Compartment%20Clamshell" aria-label="Enquire about 8&quot; x 3 Compartment Clamshell">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-clamshell-9x3-compartment">
             <div class="thumb"><img src="assets/products/clamshells/9x3-compartment.webp" alt="9&quot; x 3 Compartment Clamshell" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>9" x 3 Compartment Clamshell</h3>
@@ -440,7 +458,7 @@
           <span class="count">5 products</span>
         </div>
         <ul class="grid" data-reveal-children>
-          <li class="card">
+          <li class="card" id="p-container-500ml">
             <div class="thumb"><img src="assets/products/containers/500ml-container.webp" alt="500 ml Container with Lid" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>500 ml Container with Lid</h3>
@@ -448,7 +466,7 @@
               <a class="enquire" href="/contact?product=500%20ml%20Container%20with%20Lid" aria-label="Enquire about 500 ml Container with Lid">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-container-750ml">
             <div class="thumb"><img src="assets/products/containers/750ml-container.webp" alt="750 ml Container with Lid" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>750 ml Container with Lid</h3>
@@ -456,7 +474,7 @@
               <a class="enquire" href="/contact?product=750%20ml%20Container%20with%20Lid" aria-label="Enquire about 750 ml Container with Lid">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-bowl-with-lid-500ml">
             <div class="thumb"><img src="assets/products/containers/500ml-bowl.webp" alt="500 ml Bowl with Lid" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>500 ml Bowl with Lid</h3>
@@ -464,7 +482,7 @@
               <a class="enquire" href="/contact?product=500%20ml%20Bowl%20with%20Lid" aria-label="Enquire about 500 ml Bowl with Lid">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-bowl-with-lid-750ml">
             <div class="thumb"><img src="assets/products/containers/750ml-bowl.webp" alt="750 ml Bowl with Lid" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>750 ml Bowl with Lid</h3>
@@ -472,7 +490,7 @@
               <a class="enquire" href="/contact?product=750%20ml%20Bowl%20with%20Lid" aria-label="Enquire about 750 ml Bowl with Lid">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-bowl-with-lid-1000ml">
             <div class="thumb"><img src="assets/products/containers/1000ml-bowl.webp" alt="1000 ml Bowl with Lid" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>1000 ml Bowl with Lid</h3>
@@ -489,7 +507,7 @@
           <span class="count">4 products</span>
         </div>
         <ul class="grid" data-reveal-children>
-          <li class="card">
+          <li class="card" id="p-straws-plain-white">
             <div class="thumb"><img src="assets/products/sippers/plain-white-straws.webp" alt="Plain White Straws" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>Plain White Straws</h3>
@@ -497,7 +515,7 @@
               <a class="enquire" href="/contact?product=Plain%20White%20Straws" aria-label="Enquire about Plain White Straws">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-straws-single-wrapped">
             <div class="thumb"><img src="assets/products/sippers/single-wrapped-straws.webp" alt="Single Wrapped Straws" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>Single Wrapped Straws</h3>
@@ -505,7 +523,7 @@
               <a class="enquire" href="/contact?product=Single%20Wrapped%20Straws" aria-label="Enquire about Single Wrapped Straws">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-straws-foil-coated">
             <div class="thumb"><img src="assets/products/sippers/foil-coated-straws.webp" alt="Foil Coated Straws" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>Foil Coated Straws</h3>
@@ -513,7 +531,7 @@
               <a class="enquire" href="/contact?product=Foil%20Coated%20Straws" aria-label="Enquire about Foil Coated Straws">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-straws-printed">
             <div class="thumb"><img src="assets/products/sippers/printed-straws.webp" alt="Printed Straws" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>Printed Straws</h3>
@@ -530,7 +548,7 @@
           <span class="count">4 products</span>
         </div>
         <ul class="grid" data-reveal-children>
-          <li class="card">
+          <li class="card" id="p-cutlery-table-spoon">
             <div class="thumb"><img src="assets/products/cutlery/table-spoon.webp" alt="Paper Table Spoon" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>Paper Table Spoon</h3>
@@ -538,7 +556,7 @@
               <a class="enquire" href="/contact?product=Paper%20Table%20Spoon" aria-label="Enquire about Paper Table Spoon">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-cutlery-fork">
             <div class="thumb"><img src="assets/products/cutlery/fork.webp" alt="Paper Fork" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>Paper Fork</h3>
@@ -546,7 +564,7 @@
               <a class="enquire" href="/contact?product=Paper%20Fork" aria-label="Enquire about Paper Fork">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-cutlery-knife">
             <div class="thumb"><img src="assets/products/cutlery/knife.webp" alt="Paper Knife" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>Paper Knife</h3>
@@ -554,7 +572,7 @@
               <a class="enquire" href="/contact?product=Paper%20Knife" aria-label="Enquire about Paper Knife">Enquire →</a>
             </div>
           </li>
-          <li class="card">
+          <li class="card" id="p-cutlery-dessert-spoon">
             <div class="thumb"><img src="assets/products/cutlery/dessert-spoon.webp" alt="Paper Dessert Spoon" width="320" height="240" loading="lazy" decoding="async" /></div>
             <div class="body">
               <h3>Paper Dessert Spoon</h3>
