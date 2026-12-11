@@ -98,6 +98,62 @@
       .sw-copy__eyebrow { color: color-mix(in srgb, var(--sw-accent) 70%, #000); }
       .sw-hint span { display: none; }
     }
+    /* Portrait phones and tablets: the scenes are 3:2 landscape, and the engine's full-screen
+       cover crop showed only a narrow, blown-up slice of each diorama. Instead, fit the whole
+       scene into the space between the top bar and the copy (a little wider than the screen,
+       which only trims the empty white margins), on the plain page colour, with the top and
+       bottom edges feathered so the box doesn't show. Same rule for the still and the clip,
+       so the swap between them doesn't jump. */
+    @media (max-width: 860px) and (orientation: portrait) {
+      #world .sw-scene { background: var(--sw-bg); }
+      #world .sw-scene__video, #world .sw-scene__still {
+        --bn-h: 49vh;                         /* the top 49% of the screen is for the scene */
+        --bn-w: min(135vw, calc((var(--bn-h) - 64px) * 1.5));
+        inset: auto;
+        width: var(--bn-w);
+        height: calc(var(--bn-w) / 1.5);
+        left: calc(50% - var(--bn-w) / 2);
+        top: calc(60px + env(safe-area-inset-top) + max(0px, (var(--bn-h) - 64px - var(--bn-w) / 1.5) / 2));
+        object-fit: cover;
+        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 90%, transparent);
+        mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 90%, transparent);
+      }
+      /* dvh ignores the sliding URL bar, so the scene doesn't resize while scrolling */
+      @supports (height: 1dvh) { #world .sw-scene__video, #world .sw-scene__still { --bn-h: 49dvh; } }
+    }
+    /* Phones on their side (short landscape screens): the copy covered a cropped scene. Put the
+       whole scene on the right and the copy in a column on the left, a size smaller. */
+    @media (orientation: landscape) and (max-height: 500px) {
+      #world .sw-scene { background: var(--sw-bg); }
+      #world .sw-scene__video, #world .sw-scene__still {
+        --bn-w: min(60vw, calc((100vh - 52px) * 1.5));
+        inset: auto;
+        width: var(--bn-w);
+        height: calc(var(--bn-w) / 1.5);
+        left: calc(100% - var(--bn-w) - 4vw);
+        top: calc(52px + max(0px, (100vh - 52px - var(--bn-w) / 1.5) / 2));
+        object-fit: cover;
+        -webkit-mask-image: radial-gradient(closest-side, #000 82%, transparent);
+        mask-image: radial-gradient(closest-side, #000 82%, transparent);
+        -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+      }
+      #world .sw-copylayer::before { display: none; }
+      #world .sw-copy { left: clamp(16px, 4vw, 40px); right: auto; width: 38vw; max-width: none;
+        top: 52px; bottom: 8px; display: flex; flex-direction: column; justify-content: center; }
+      #world .sw-copy__eyebrow { margin-top: 8px; font-size: .7rem; }
+      #world .sw-copy__title { font-size: clamp(1.3rem, 3.2vw, 1.7rem); margin-top: 6px; }
+      #world .sw-copy__body { font-size: .88rem; line-height: 1.45; margin-top: 8px; }
+      #world .sw-copy__tags { margin-top: 10px; gap: 6px; }
+      #world .sw-copy__tags li { font-size: .72rem; padding: 4px 10px; }
+      #world .sw-copy__cta { margin-top: 12px; gap: 8px; }
+      #world .sw-btn { padding: 9px 16px; font-size: .85rem; }
+      #world .sw-hint { display: none; }
+    }
+    /* short phones (iPhone SE): the copy takes a bigger share of the screen, so give the scene less */
+    @media (max-width: 860px) and (orientation: portrait) and (max-height: 720px) {
+      #world .sw-scene__video, #world .sw-scene__still { --bn-h: 44vh; }
+      @supports (height: 1dvh) { #world .sw-scene__video, #world .sw-scene__still { --bn-h: 44dvh; } }
+    }
 
     /* Plain-HTML summary after the journey. It is the whole page for crawlers and for
        visitors without JavaScript; with the engine running it slides up over the last scene
@@ -181,9 +237,8 @@
   <script src="scrub-engine.js"></script>
   <script>
     // Scene media: `still` is the poster (and the reduced-motion fallback); `clip` is the
-    // scroll-scrubbed camera flight. Placeholders are in place until the Higgsfield/Monid
-    // renders exist (see .claude/skills/scroll-world) — drop the encoded clips into
-    // assets/home/vid/ and fill in `clip` + `connectors` below.
+    // scroll-scrubbed animation, rendered from the still by LTX-Video in
+    // colab/earthplatter_home_ai_animation.ipynb (`clipMobile`: the 720px phone copy).
     mountScrollWorld(document.getElementById('world'), {
       brand: { name: 'EarthPlatter', href: '/' },
       cta: { label: 'Our products', href: '/products' },
@@ -194,6 +249,7 @@
         {
           id: 'fields', label: 'Sugarcane Fields',
           still: 'assets/home/cane-fields.webp',
+          clip: 'assets/home/vid/fields.mp4', clipMobile: 'assets/home/vid/fields-m.mp4',
           accent: '#5f9a4a',
           scroll: 1.6, linger: 0.4,
           eyebrow: '100% compostable & biodegradable',
@@ -204,6 +260,7 @@
         {
           id: 'mill', label: 'The Mill',
           still: 'assets/home/sugar-mill.webp',
+          clip: 'assets/home/vid/mill.mp4', clipMobile: 'assets/home/vid/mill-m.mp4',
           accent: '#b58a3c',
           eyebrow: 'Step 1 · Sugarcane is crushed',
           title: 'Juice out. Fibre left behind.',
@@ -213,6 +270,7 @@
         {
           id: 'pulp', label: 'Bagasse Pulp',
           still: 'assets/home/bagasse-pulp.webp',
+          clip: 'assets/home/vid/pulp.mp4', clipMobile: 'assets/home/vid/pulp-m.mp4',
           accent: '#a88a4f',
           eyebrow: 'Step 2 · Fibre becomes pulp',
           title: 'Waste becomes raw material.',
@@ -222,6 +280,7 @@
         {
           id: 'press', label: 'Moulding',
           still: 'assets/home/moulding-press.webp',
+          clip: 'assets/home/vid/press.mp4', clipMobile: 'assets/home/vid/press-m.mp4',
           accent: '#3b7a4a',
           eyebrow: 'Step 3 · Pressed into shape',
           title: 'Heat, pressure, precision.',
@@ -231,6 +290,7 @@
         {
           id: 'range', label: 'The Range',
           still: 'assets/home/range.webp',
+          clip: 'assets/home/vid/range.mp4', clipMobile: 'assets/home/vid/range-m.mp4',
           accent: '#4f8a5b',
           scroll: 1.6, linger: 0.4,
           eyebrow: 'Supplied across India & exported',
@@ -241,6 +301,7 @@
         {
           id: 'soil', label: 'Back to the Soil',
           still: 'assets/home/back-to-soil.webp',
+          clip: 'assets/home/vid/soil.mp4', clipMobile: 'assets/home/vid/soil-m.mp4',
           accent: '#5f9a4a',
           scroll: 1.5, linger: 0.35,
           eyebrow: 'Step 4 · Back to the soil',
@@ -251,8 +312,8 @@
                  secondary: { label: 'Get in touch', href: '/contact' } },
         },
       ],
-      // length === sections.length - 1. Empty slots crossfade directly between scenes;
-      // fill with frame-locked connector renders (SKILL.md Step 5) for the seamless flight.
+      // length === sections.length - 1. Empty slots crossfade directly between scenes
+      // (the AI clips don't end on the next scene's first frame, so there are no connectors).
       connectors: [null, null, null, null, null],
     });
 

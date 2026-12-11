@@ -19,6 +19,8 @@ RedirectMatch 404 /(CLAUDE\.md|package(-lock)?\.json|vercel\.json|\.vercelignore
 # The contact form's mail code (PHPMailer and the SMTP setup script). Only enquiry.php
 # is meant to be reached from the web.
 RedirectMatch 404 ^/lib(/|$)
+# The Google Colab notebook that renders the home page videos (a tool, not a page).
+RedirectMatch 404 ^/colab(/|$)
 
 <IfModule mod_rewrite.c>
 RewriteEngine On

@@ -20,5 +20,8 @@
 /enquiry.php
 /lib
 
+# The Google Colab notebook that renders the home page videos
+/colab
+
 # SEO audit reports (made by the claude-seo skills)
 /*-audit
