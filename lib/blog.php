@@ -427,6 +427,18 @@ function ep_render_post(array $post, bool $preview = false): string
             ],
         ],
     ];
+    // Question headings ("## Can I ...?") with the text under them become FAQPage data,
+    // as in the hand-written posts. Only when there are at least two.
+    $faq = [];
+    if (preg_match_all('~<h([23]) id="[^"]*">([^<]*\?)</h\1>\s*((?:<(?:p|ul|ol|blockquote)>.*?</(?:p|ul|ol|blockquote)>\s*)+)~s', $body, $qs, PREG_SET_ORDER)) {
+        foreach ($qs as $q) {
+            $plain = static fn(string $h): string => trim((string) preg_replace('/\s+/', ' ', html_entity_decode(strip_tags(str_replace('</li>', '</li> ', $h)), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+            $faq[] = ['@type' => 'Question', 'name' => $plain($q[2]), 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $plain($q[3])]];
+        }
+    }
+    if (count($faq) >= 2) {
+        $schema['@graph'][] = ['@type' => 'FAQPage', 'mainEntity' => $faq];
+    }
     // "</" can't end the script block early: JSON_HEX_TAG escapes < and >
     $json = json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_PRETTY_PRINT);
 

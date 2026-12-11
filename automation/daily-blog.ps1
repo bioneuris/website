@@ -41,6 +41,16 @@ try {
     $post = "blog\$yyyy\$mm\$slug.html"
     $url = "https://earthplatter.com/blog/$yyyy/$mm/$slug"
 
+    # 2b. Posted or scheduled in the admin panel (/admin, MySQL on the server)? Then the
+    #     server publishes it on its date by itself: nothing to do here.
+    $inAdmin = ssh -o BatchMode=yes vizibix.in@ssh.gb.stackcp.com "php ~/public_html/earthplatter/lib/admin-post.php $slug"
+    if ($LASTEXITCODE -ne 0) { Stop-Run 'could not ask the server whether the admin panel has this post' }
+    if (($inAdmin | Select-Object -Last 1) -eq 'yes') {
+        Write-Host "The admin panel has '$slug': it goes live from there. Nothing to publish."
+        Stop-Transcript | Out-Null
+        exit 0
+    }
+
     # 3. A post written ahead waits in originals/blog-queue/YYYY/MM/<slug>.html (not deployed).
     #    On its day it moves into blog/. With no queued post, Claude Code writes one.
     $queued = "originals\blog-queue\$yyyy\$mm\$slug.html"
