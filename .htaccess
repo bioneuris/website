@@ -39,6 +39,19 @@ RewriteRule ^ https://earthplatter.com%{REQUEST_URI} [R=301,L]
 # The redirects below name https themselves, for the same reason
 # (a bare "/about" target would make Apache send visitors to http://).
 
+# The blog: its list page is blog/index.html, served at /blog, and posts are filed by
+# year and month, blog/2026/11/<name>.html served at /blog/2026/11/<name>.
+# Until 2026-12-11 the posts sat in the site root and the list was /guides: those
+# addresses are indexed, so they redirect for good. Add nothing to this list for new posts.
+RewriteRule ^guides(\.html)?/?$ https://%{HTTP_HOST}/blog [R=301,L]
+RewriteRule ^(what-is-bagasse-tableware|bagasse-plate-size-guide|bagasse-plates-for-events-catering|ordering-faq|bagasse-vs-plastic-environmental-impact|bagasse-tableware-for-restaurants-cloud-kitchens)(\.html)?/?$ https://%{HTTP_HOST}/blog/2026/11/$1 [R=301,L]
+# /blog/, /blog/index(.html) and the bare year and month folders go to /blog
+RewriteCond %{THE_REQUEST} \s/+blog/(index(\.html)?)?[\s?] [NC]
+RewriteRule ^ https://%{HTTP_HOST}/blog [R=301,L]
+RewriteRule ^blog/[0-9]{4}(/[0-9]{2})?/?$ https://%{HTTP_HOST}/blog [R=301,L]
+# /blog serves blog/index.html (rewritten here, before Apache's own "add a slash" redirect)
+RewriteRule ^blog$ blog/index.html [L]
+
 # /index.html and /index go to the home page
 RewriteCond %{THE_REQUEST} \s/+index(\.html)?[\s?] [NC]
 RewriteRule ^ https://%{HTTP_HOST}/ [R=301,L]
