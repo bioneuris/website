@@ -25,3 +25,6 @@
 
 # SEO audit reports (made by the claude-seo skills)
 /*-audit
+
+# The daily blog scripts (Windows Task Scheduler, see CLAUDE.md)
+/automation
