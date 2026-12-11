@@ -24,7 +24,8 @@ RedirectMatch 404 /(CLAUDE\.md|package(-lock)?\.json|vercel\.json|\.vercelignore
 RedirectMatch 404 ^/lib(/|$)
 # The Google Colab notebook that renders the home page videos (a tool, not a page).
 RedirectMatch 404 ^/colab(/|$)
-$)$|$)
+# The daily blog scripts (run by Task Scheduler on the office PC, not pages).
+RedirectMatch 404 ^/automation(/|$)
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
