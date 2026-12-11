@@ -15,6 +15,7 @@ The marketing site for EarthPlatter (bagasse-based compostable tableware, Ahmeda
 | [404.html](404.html) | Shown for any address that doesn't exist (by .htaccess on the live site) |
 | [card.html](card.html) | Digital visiting card at `/card`: one phone-sized card with Call, WhatsApp, Email, Save contact and Share, and a QR code (see Digital visiting card) |
 | [privacy.html](privacy.html) | Privacy policy at `/privacy`: what the contact form collects and how it's emailed, Google Analytics and the other outside services (see Privacy policy) |
+| [admin.php](admin.php) | Blog admin panel at `/admin`: log in, write, schedule and publish posts kept in MySQL (see Blog admin panel) |
 | [blog/index.html](blog/index.html) | Blog list at `/blog`: every post, newest first, one section per month, each card with its category and date |
 | `blog/YYYY/MM/<name>.html` | Blog posts, filed by the month they were published and served at `/blog/YYYY/MM/<name>`. Now in `blog/2026/11/`: what-is-bagasse-tableware, bagasse-plate-size-guide, bagasse-plates-for-events-catering, ordering-faq (FAQPage schema), bagasse-vs-plastic-environmental-impact, bagasse-tableware-for-restaurants-cloud-kitchens |
 
@@ -123,6 +124,22 @@ On phones, index.html overrides the engine's full-screen cover crop. Without the
 - Until that file exists, or if the password changes in StackCP, the form fails: enquiry.php logs the reason with `error_log` (StackCP's error logs) and the page tells visitors to email contact@earthplatter.com instead. Rerun the setup script whenever the mailbox password changes.
 - Spam guards in enquiry.php: the hidden `_honey` field (bots that fill it get a fake success), a same-site `Origin` check, and at most 5 enquiries an hour from one visitor and 50 an hour in total (counted in `~/earthplatter-private/enquiry-count.json`, by a salted hash of the connection's addresses, never the IP itself). Messages for 4xx answers ("Please enter a valid email address.") are shown to the visitor.
 - `.htaccess` answers 404 for everything under `/lib/`; only `/enquiry.php` is reachable from the web. Fields the form sends: `name`, `email`, `company`, `designation`, `phone` (with the dial code), `country`, `subject`, `message`. Adding a field means adding it to `FIELDS` and the email in enquiry.php, and to privacy.html.
+
+## Blog admin panel
+
+- [admin.php](admin.php), at https://earthplatter.com/admin, is a login-protected editor for blog posts. Posts written there live in **MySQL** (tables `ep_posts`, `ep_admins`, `ep_login_attempts`), not in git, so the server's `git pull` and the daily blog script never touch them. It is separate from the static posts in `blog/YYYY/MM/*.html`, which it lists nowhere and can't edit.
+- A post has a title, short description, category (the content-plan categories), date, web address (slug), an optional product button (`/products#…`), optional Google title and cover image, and a body in a small Markdown (`## heading`, `**bold**`, `[link](/products#plates)`, lists, quotes, `|` tables, images). Everything typed is HTML-escaped; links may only be `http(s)`, `/`, `#`, `mailto:`, `tel:`. Publishing is refused if the post says manufacturer/factory/distributor or Bioneuris.
+- **No cron job is needed** (the hosting doesn't allow crontab for our account: `/usr/bin/crontab` is root-only). A published post goes live when its date (India time) arrives, checked on each request; the CDN shows it within about 10 minutes.
+- How it's served (Apache only, all in [.htaccess](.htaccess)): `/admin` → admin.php; `/blog` → [blog/index.php](blog/index.php), which sends blog/index.html with the database posts' cards added in date order in their month sections; `/sitemap.xml` → [sitemap.php](sitemap.php), sitemap.xml plus the database posts; `/blog/YYYY/MM/<slug>` with no `.html` file → [blog/post.php](blog/post.php), which renders the post with [lib/blog.php](lib/blog.php) (`ep_render_post`: same head, header, footer, GA, canonical, og tags, BreadcrumbList and Article schema as the static posts). A static file always wins, and the admin refuses a slug a static post already uses. If the database is down, /blog and the sitemap go out as the static files. `npx serve` and Vercel only ever see the static files.
+- The page template for database posts is in lib/blog.php, so a nav or footer change must be made there too.
+- Uploaded images are shrunk to 1600px wide and saved as WebP in `uploads/blog/YYYY/MM/` in the website folder (gitignored, server only; the browser first shrinks photos over 1.5 MB because PHP takes 2 MB at most). .htaccess serves only image files from `/uploads/`. Back up `uploads/` with the database: neither is in git.
+- Setup, and changing the admin password: create the database and its user in StackCP (MySQL Databases), then run the setup script from your own computer. It saves the login in `~/earthplatter-private/db.php` (mode 600), creates the tables, the `sessions/` folder and `uploads/blog/`, and sets the one admin username and password (hashed; changing it logs everyone out):
+
+  ```powershell
+  ssh -t vizibix.in@ssh.gb.stackcp.com "php ~/public_html/earthplatter/lib/setup-blog.php"
+  ```
+
+- Security: one admin; 5 wrong passwords per visitor in 15 minutes and 50 an hour in total (counted by a salted hash, never the IP); sessions in `~/earthplatter-private/sessions`, a `Secure`, `HttpOnly`, `SameSite=Strict` cookie limited to `/admin`, logged out after 2 h idle or 12 h; a CSRF token and same-site Origin check on every POST; `no-store` and `noindex` on every admin response, and `Disallow: /admin` in robots.txt. The admin pages load no analytics.
 
 ## Privacy policy
 

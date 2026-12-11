@@ -28,3 +28,6 @@ desktop.ini
 
 # Daily blog run logs
 /automation/logs/
+
+# Images uploaded in the blog admin panel (only on the server, in public_html/earthplatter/uploads)
+/uploads/

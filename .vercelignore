@@ -20,6 +20,13 @@
 /enquiry.php
 /lib
 
+# The blog admin panel and the PHP that shows its posts (Apache only; see CLAUDE.md)
+/admin.php
+/sitemap.php
+/blog/index.php
+/blog/post.php
+/uploads
+
 # The Google Colab notebook that renders the home page videos
 /colab
 
