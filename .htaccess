@@ -6,6 +6,9 @@
 
 Options -MultiViews -Indexes
 DirectoryIndex index.html
+# Apache would answer /blog (a folder) by redirecting to /blog/, which the rules below
+# send back to /blog: a loop. With this off, the /blog rule serves blog/index.html.
+DirectorySlash Off
 ErrorDocument 404 /404.html
 
 # The digital card's "Save contact" file: with this type, phones offer to add it to Contacts
