@@ -172,3 +172,7 @@ On phones, index.html overrides the engine's full-screen cover crop. Without the
 - Four product photos (500 ml and 750 ml containers, plain white and printed straws) show a faint ✦ in the bottom-right corner: Gemini's mark for AI-generated images. It's invisible on the white-background photos.
 - `originals/` holds the full-size source files in the same folder layout: the PNG originals, `products.zip`, and the unused hero photo and video. It isn't deployed or committed to git. Put new source files there and an optimized copy in `assets/`.
 - `assets/products/compartment/9-compartment-round.webp` exists but isn't in the catalogue yet.
+
+## Handoff with Antigravity
+
+Claude Code and Antigravity share this folder and take turns when one runs out of usage. [HANDOFF.md](HANDOFF.md) (local only, gitignored along with AGENTS.md and GEMINI.md) is where each leaves notes for the other. At the start of a session read it and run `git status`; before finishing a task, or when the usage limit is close, update its "Current task", "Next steps" and "Log". A Stop hook in `.claude/settings.local.json` runs [automation/handoff-snapshot.ps1](automation/handoff-snapshot.ps1) after every reply to refresh the git snapshot in it, so a sudden limit still leaves the state on file; Antigravity runs the same script by hand.

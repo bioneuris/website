@@ -31,3 +31,8 @@ desktop.ini
 
 # Images uploaded in the blog admin panel (only on the server, in public_html/earthplatter/uploads)
 /uploads/
+
+# Claude Code <-> Antigravity handoff notes (local only, see HANDOFF.md)
+/HANDOFF.md
+/AGENTS.md
+/GEMINI.md
